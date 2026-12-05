@@ -34,7 +34,7 @@ label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
 .top{max-width:860px;margin:auto;padding:clamp(18px,3vw,32px) max(4vw,16px) 0;display:flex;flex-wrap:wrap;gap:10px;align-items:end;justify-content:space-between}
 .who{color:var(--mute);font-size:14px}
 .file{display:flex;flex-wrap:wrap;gap:8px}.file button{min-height:40px;padding:6px 12px;font-size:15px}
-@media(max-width:520px){.top{align-items:center}.file button{font-size:13px;padding:4px 10px;min-height:36px}nav.tabs a{padding:12px 9px;font-size:15px}}
+@media(max-width:520px){.top{align-items:center}.file button{font-size:13px;padding:4px 10px;min-height:36px}nav.tabs{flex-wrap:wrap;overflow:visible}nav.tabs a{padding:10px 8px;font-size:14px;min-height:40px}}
 nav.tabs{max-width:860px;margin:14px auto 0;padding:0 max(4vw,16px);display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line)}
 nav.tabs a{flex:none;padding:12px 14px;text-decoration:none;color:var(--mute);font-weight:700;border-bottom:3px solid transparent;min-height:44px}
 nav.tabs a[aria-current=page]{color:var(--plum);border-color:var(--pink)}
@@ -59,6 +59,7 @@ main{max-width:860px;margin:auto;padding:18px max(4vw,16px) 64px}
   <a href="#plan" data-v="plan">Plan Week</a>
   <a href="#today" data-v="today">Today</a>
   <a href="#reflect" data-v="reflect">Reflect</a>
+  <a href="#trends" data-v="trends">Trends</a>
 </nav>
 <div style="max-width:860px;margin:auto;padding:0 max(4vw,16px)"><div id="msg" class="msg" role="status"></div></div>
 
@@ -87,10 +88,11 @@ main{max-width:860px;margin:auto;padding:18px max(4vw,16px) 64px}
 details.more{margin-top:8px}details.more summary{cursor:pointer;color:var(--plum);font-weight:700;min-height:36px}
 .note{background:var(--soft);border-radius:10px;padding:10px 14px;margin:10px 0 0;font-size:15px}
 .note b{color:var(--pink)}
-.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;table-layout:fixed}.tbl th.n,.tbl td.n{width:96px}
+.tbl td{overflow-wrap:anywhere}
 .tbl th,.tbl td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
 .tbl th{font-size:13px;color:var(--mute);font-weight:700}.tbl .n{text-align:right;white-space:nowrap}
-.tbl input{min-height:40px;max-width:100px;margin-left:auto;text-align:right}
+.tbl input{min-height:40px;max-width:84px;margin-left:auto;text-align:right;display:block}
 .tbl tr.auto td{color:var(--mute)}.tbl tfoot td{font-weight:800;border-bottom:0}
 .day{border-top:1px solid var(--line);padding:12px 0}.day:first-of-type{border-top:0}
 .dayHd{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-bottom:6px}
@@ -126,6 +128,24 @@ details.part summary span{font-weight:600;color:var(--mute);font-size:14px}
 .wkgrp{margin:18px 0 4px;font-weight:800;color:var(--plum);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .wkgrp button{min-height:34px;padding:2px 10px;font-size:14px}
 footer{color:var(--mute);font-size:13px;text-align:center;padding:24px}
+.tally{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.tally:first-child{border-top:0}.tally .ctl{display:flex;align-items:center;gap:8px}.tally .ctl b{min-width:1.6em;text-align:center;font-size:18px}
+.tally button{min-height:40px;min-width:40px;padding:4px}
+.cmp{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;font-size:15px}
+.chart{display:flex;align-items:flex-end;gap:4px;height:150px;border-bottom:1px solid var(--line);padding-top:10px;overflow-x:auto}
+.col{flex:1 0 22px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative}
+.col .bars{display:flex;align-items:flex-end;gap:2px;height:100%;width:100%;justify-content:center}
+.col i{display:block;width:45%;max-width:14px;border-radius:3px 3px 0 0;background:var(--plum)}
+.col i.pl{background:transparent;border:2px solid var(--plum);border-bottom:0}
+.col i.pk{background:var(--pink)}.col i.mu{background:var(--line)}
+.xl{display:flex;gap:4px;overflow-x:auto}.xl span{flex:1 0 22px;text-align:center;font-size:12px;color:var(--mute)}
+.xl span.ex{color:var(--pink);font-weight:800}
+.key{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mute);margin:6px 0 0}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px;background:var(--plum)}
+.key i.pl{background:transparent;border:2px solid var(--plum)}.key i.pk{background:var(--pink)}.key i.mu{background:var(--line)}
+.hrow{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:14px;padding:4px 0}
+.hrow .tr{height:12px;background:var(--panel);border-radius:6px;overflow:hidden}.hrow .tr i{display:block;height:100%;background:var(--plum)}.hrow .tr i.pk{background:var(--pink)}
+.hrow .v{text-align:right;white-space:nowrap}
+@media(max-width:520px){.hrow{grid-template-columns:minmax(0,1fr) 4em}.hrow .tr{grid-column:1/-1;grid-row:2}}
 </style>
 <main id="view"></main>
 <footer>Learning journal © 2025 Cassandra L. Smith. All rights reserved.</footer>
@@ -164,8 +184,8 @@ const tm=s=>{if(!s)return'';const[h,m]=s.split(':').map(Number);return`${(h+11)%
 const r1=n=>Math.round(n*10)/10;
 const todayD=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
 const between=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
-const blank=()=>({kind:'learning-journal',version:2,name:'',courses:[],typical:{},weeks:{},days:{},cstat:{},catalog:null});
-let J=blank(),catalog=null,curW=null,curD=null,step=0,scrollKeep=null;
+const blank=()=>({kind:'learning-journal',version:2,name:'',courses:[],typical:{},weeks:{},days:{},cstat:{},exams:{},catalog:null});
+let J=blank(),catalog=null,curW=null,curD=null,curE=null,step=0,scrollKeep=null;
 try{const s=localStorage.getItem(KEY);if(s)J=Object.assign(blank(),JSON.parse(s))}catch(e){}
 if(J.catalog)catalog=J.catalog;
 let dl=null;
@@ -221,12 +241,13 @@ function keep(){scrollKeep=scrollY}
 /* ---------- router ---------- */
 function show(){
   let v=(location.hash||'').slice(1);
-  if(!J.courses.length)v='setup';else if(!['setup','semester','plan','today','reflect'].includes(v))v='today';
+  if(!J.courses.length)v='setup';else if(!['setup','semester','plan','today','reflect','trends','exam'].includes(v)||(v==='exam'&&!curE))v='today';
   if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);
   document.querySelectorAll('nav.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===v?'page':'false'));
+  if(v==='exam')document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.v==='semester')a.setAttribute('aria-current','page')});
   $('who').textContent=J.name?`${J.name}'s journal`:'';
   if(!curD)curD=clampDay(iso(todayD()));if(!curW)curW=iso(sun(pd(curD)));
-  ({setup:setupView,semester:semView,plan:planView,today:todayView,reflect:reflectView})[v]();
+  ({setup:setupView,semester:semView,plan:planView,today:todayView,reflect:reflectView,trends:trendsView,exam:examView})[v]();
   if(scrollKeep!==null){scrollTo(0,scrollKeep);scrollKeep=null}
 }
 function weekNav(){return`<div class="nav2"><button type="button" data-wk="-7">Previous</button><div class="lbl"><b>Week ${weekNo(curW)}</b>${esc(fd(curW))} to ${esc(fd(add(pd(curW),6)))}</div><button type="button" data-wk="7">Next</button></div>`}
@@ -272,9 +293,10 @@ function semView(){
   const ds=deadlines(),g={};ds.forEach(d=>{const k=iso(sun(pd(d.date)));(g[k]=g[k]||[]).push(d)});const t=iso(todayD());
   $('view').innerHTML=`<section class="card"><h2>Semester Due Dates</h2><p class="hint">Every exam, quiz, and assignment from your courses, by week.</p>
   ${Object.keys(g).sort().map(k=>`<div class="wkgrp">Week ${weekNo(k)} · ${esc(fd(k))} to ${esc(fd(add(pd(k),6)))}<button type="button" data-go="${k}">Plan this week</button></div>
-   ${g[k].map(d=>`<div class="due"><span class="d">${esc(fd(d.date,{weekday:'short',month:'short',day:'numeric'}))}</span><span>${esc(d.name)} <span class="c">${esc(cname(d.c))}</span></span>${d.date<t?'<span class="pill past">Past</span>':'<span></span>'}</div>`).join('')}`).join('')||'<p>No due dates yet.</p>'}
+   ${g[k].map(d=>`<div class="due"><span class="d">${esc(fd(d.date,{weekday:'short',month:'short',day:'numeric'}))}</span><span>${esc(d.name)} <span class="c">${esc(cname(d.c))}</span></span>${isExam(d)?`<button type="button" class="x" data-ex="${esc(ekey(d))}" style="min-height:34px;padding:2px 10px;font-size:14px">Exam page</button>`:d.date<t?'<span class="pill past">Past</span>':'<span></span>'}</div>`).join('')}`).join('')||'<p>No due dates yet.</p>'}
   </section>`;
   $('view').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{curW=b.dataset.go;step=0;location.hash='plan'});
+  bindExamLinks();
 }
 
 /* ---------- plan week ---------- */
@@ -287,8 +309,8 @@ function planView(){
     const due=deadlines().filter(d=>d.date>=days[0]&&d.date<=end),soon=deadlines().filter(d=>d.date>end&&d.date<=iso(add(pd(k),20))&&(d.type==='Exam'||d.type==='HESI'));
     const fixed=days.map(d=>({d,ev:events(d)})).filter(x=>x.ev.length);
     body=`<h2>Look Ahead</h2>${changeNote(k)}
-    <h3>Due This Week</h3>${due.length?due.map(d=>`<div class="due"><span class="d">${esc(fd(d.date,{weekday:'short',month:'short',day:'numeric'}))}</span><span>${esc(d.name)} <span class="c">${esc(cname(d.c))}</span></span><span></span></div>`).join(''):'<p class="hint">Nothing is due this week.</p>'}
-    ${soon.length?`<h3>Exams Coming Up</h3>${soon.map(d=>`<div class="due"><span class="d">${esc(fd(d.date,{weekday:'short',month:'short',day:'numeric'}))}</span><span>${esc(d.name)} <span class="c">${esc(cname(d.c))}</span></span><span></span></div>`).join('')}`:''}
+    <h3>Due This Week</h3>${due.length?due.map(d=>`<div class="due"><span class="d">${esc(fd(d.date,{weekday:'short',month:'short',day:'numeric'}))}</span><span>${esc(d.name)} <span class="c">${esc(cname(d.c))}</span></span>${isExam(d)?`<button type="button" class="x" data-ex="${esc(ekey(d))}" style="min-height:34px;padding:2px 10px;font-size:14px">Exam page</button>`:'<span></span>'}</div>`).join(''):'<p class="hint">Nothing is due this week.</p>'}
+    ${soon.length?`<h3>Exams Coming Up</h3>${soon.map(d=>`<div class="due"><span class="d">${esc(fd(d.date,{weekday:'short',month:'short',day:'numeric'}))}</span><span>${esc(d.name)} <span class="c">${esc(cname(d.c))}</span></span><button type="button" class="x" data-ex="${esc(ekey(d))}" style="min-height:34px;padding:2px 10px;font-size:14px">Exam page</button></div>`).join('')}`:''}
     <h3>Class and Clinical This Week</h3>${fixed.length?fixed.map(x=>`<div class="due"><span class="d">${esc(fd(x.d,{weekday:'short'}))}</span><span>${x.ev.map(e=>`${esc(e.t)} <span class="c">${esc(e.time)}</span>`).join('<br>')}</span><span></span></div>`).join(''):'<p class="hint">No class or clinical this week.</p>'}`;
   }else if(step===1){
     body=`<h2>Goals</h2><p class="hint">What are your top three learning or study goals for this week? For example, finishing all planned tasks on time, or feeling balanced at the end of the week.</p>
@@ -327,7 +349,7 @@ function planView(){
   }
   $('view').innerHTML=`${weekNav()}<nav class="steps" aria-label="Planning steps">${STEPS.map((s,i)=>`<button type="button" data-st="${i}"${i===step?' aria-current="step"':''}>${i+1}. ${s}</button>`).join('')}</nav>
   <section class="card">${body}<div class="foot">${step>0?'<button type="button" id="back">Back</button>':'<span></span>'}${step<4?`<button type="button" class="main" id="next">Next: ${STEPS[step+1]}</button>`:'<button type="button" class="main" id="done">Done planning</button>'}</div></section>`;
-  const V=$('view');bindWeekNav();
+  const V=$('view');bindWeekNav();bindExamLinks();
   V.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{step=+b.dataset.st;show();scrollTo(0,0)});
   if($('back'))$('back').onclick=()=>{step--;show();scrollTo(0,0)};
   if($('next'))$('next').onclick=()=>{step++;show();scrollTo(0,0)};
@@ -354,7 +376,7 @@ function todayView(){
   $('view').innerHTML=`
   <div class="nav2"><button type="button" data-dd="-1" aria-label="Previous day">Previous</button><div class="lbl"><b>${esc(fd(d,{weekday:'long',month:'long',day:'numeric'}))}</b>Week ${weekNo(k)}${next?` · ${esc(next.name)} in ${nd} day${nd===1?'':'s'}`:''}</div><button type="button" data-dd="1" aria-label="Next day">Next</button></div>
   <section class="card tint">
-    ${ev.length||due.length?`${ev.map(e=>`<div class="due"><span class="d">${esc(e.time.split('–')[0])}</span><span>${esc(e.t)}</span><span></span></div>`).join('')}${due.map(x=>`<div class="due"><span class="d">Due</span><span>${esc(x.name)} <span class="c">${esc(cname(x.c))}</span></span><span></span></div>`).join('')}`:'<p class="hint" style="margin:0">No class, clinical, or due dates today.</p>'}
+    ${ev.length||due.length?`${ev.map(e=>`<div class="due"><span class="d">${esc(e.time.split('–')[0])}</span><span>${esc(e.t)}</span><span></span></div>`).join('')}${due.map(x=>`<div class="due"><span class="d">${isExam(x)?'Exam':'Due'}</span><span>${esc(x.name)} <span class="c">${esc(cname(x.c))}</span></span>${isExam(x)?`<button type="button" class="x" data-ex="${esc(ekey(x))}" style="min-height:34px;padding:2px 10px;font-size:14px">Exam page</button>`:'<span></span>'}</div>`).join('')}`:'<p class="hint" style="margin:0">No class, clinical, or due dates today.</p>'}
     ${changeNote(iso(add(pd(k),7)))}
   </section>
   <section class="card"><h2>What Are You Doing Today?</h2>
@@ -384,7 +406,7 @@ function todayView(){
     <label for="cn" style="margin-top:10px">After: What will you practice before your next clinical?</label><textarea id="cn" data-d="cnext">${esc(r.cnext)}</textarea>
   </section>`:''}
   <section class="card"><h2><label for="wl" style="font-size:20px;font-weight:800;margin:0">Things You Did Well This Week</label></h2><textarea id="wl" placeholder="Keep a running list as the week goes on">${esc(w.well)}</textarea></section>`;
-  const V=$('view');
+  const V=$('view');bindExamLinks();
   V.querySelectorAll('[data-dd]').forEach(b=>b.onclick=()=>{curD=iso(add(pd(curD),+b.dataset.dd));curW=iso(sun(pd(curD)));show();scrollTo(0,0)});
   V.querySelectorAll('[data-what]').forEach(el=>el.onchange=()=>{r.what[el.dataset.what]=el.checked;store();keep();show()});
   V.querySelectorAll('input[name=prep],input[name=eng]').forEach(el=>el.onchange=()=>{r[el.name]=el.value;store()});
@@ -407,6 +429,7 @@ function reflectView(){
   <section class="card tint"><h2>Your Week</h2>
     <div class="stats"><div class="stat"><b>${r1(sa)} of ${r1(sp)}</b><span>Planned study hours completed</span></div><div class="stat"><b>${tot?Math.round(act/tot*100)+'%':'None logged'}</b><span>Logged study time on active strategies</span>${tot?`<div class="bar" role="img" aria-label="${Math.round(act/tot*100)}% active, ${Math.round(pas/tot*100)}% passive"><i style="width:${act/tot*100}%"></i><i style="width:${pas/tot*100}%"></i></div>`:''}</div><div class="stat"><b>${w.blocks.filter(b=>parseFloat(b.actual)>0).length} of ${w.blocks.length}</b><span>Study sessions done</span></div></div>
   </section>
+  ${(()=>{const ex=deadlines().filter(d=>isExam(d)&&d.date>=k&&d.date<=iso(add(pd(k),6)));return ex.length?`<section class="card"><h2>Exams This Week</h2>${ex.map(d=>{const e=J.exams[ekey(d)];return`<div class="due"><span class="d">${esc(fd(d.date,{weekday:'short'}))}</span><span>${esc(d.name)} <span class="c">${e&&e.actual!==''&&e.actual!=null?`scored ${esc(e.actual)}%`:'score not entered yet'}</span></span><button type="button" class="x" data-ex="${esc(ekey(d))}" style="min-height:34px;padding:2px 10px;font-size:14px">Exam page</button></div>`}).join('')}</section>`:''})()}
   ${chg.length?`<section class="card"><h2>Changes You Planned</h2>${chg.map(c=>`<div class="goalRow"><div style="margin-bottom:6px"><b>${esc(c.list.join(', '))}</b>${c.note?` <span class="c">Instead: ${esc(c.note)}</span>`:''} <span class="c">· from week ${weekNo(c.k)}</span></div>${radios('cs'+c.k,CST,c.st&&c.st.at===k?c.st.s:'')}</div>`).join('')}</section>`:''}
   <section class="card"><h2>Goals</h2><p class="hint">Did you meet your learning goals for this week?</p>
     ${[0,1,2].filter(i=>w.goals[i]).map(i=>`<div class="goalRow"><div style="margin-bottom:6px">${esc(w.goals[i])}</div>${radios('met'+i,MET,w.met[i])}</div>`).join('')||'<p class="hint">You did not write goals for this week. You can add them in Plan Week.</p>'}
@@ -425,12 +448,116 @@ function reflectView(){
     <table class="tbl"><thead><tr><th>Activity</th><th class="n">Planned</th><th class="n">Actual</th></tr></thead><tbody>
     ${ACT.map(([a,n])=>{const pv=w.planned[a]!==undefined&&w.planned[a]!==''?w.planned[a]:(a==='class'?au.class:a==='clinical'?au.clinical:J.typical[a]??'');return`<tr><td>${n}</td><td class="n">${esc(pv)}</td><td class="n"><input type="number" min="0" step="0.5" inputmode="decimal" aria-label="${n}, actual hours" data-h="${a}" value="${esc(w.actual[a]??'')}"></td></tr>`}).join('')}
     <tr class="auto"><td>Studying</td><td class="n">${r1(sp)}</td><td class="n">${r1(sa)}</td></tr></tbody></table></details></section>`;
-  const V=$('view');bindWeekNav();
+  const V=$('view');bindWeekNav();bindExamLinks();
   V.querySelectorAll('input[type=radio]').forEach(el=>el.onchange=()=>{const n=el.name;
     if(n.startsWith('met'))w.met[+n.slice(3)]=el.value;else if(n.startsWith('cs'))J.cstat[n.slice(2)]={s:el.value,at:k};else w.refl[n]=el.value;store()});
   V.querySelectorAll('[data-r]').forEach(el=>el.oninput=el.onchange=()=>{w.refl[el.dataset.r]=el.value;store()});
   V.querySelectorAll('[data-sw]').forEach(el=>el.onchange=()=>{const a=el.dataset.sw;w.refl[a]=el.checked?[...w.refl[a],el.value]:w.refl[a].filter(x=>x!==el.value);store()});
   V.querySelectorAll('[data-h]').forEach(el=>el.oninput=()=>{w.actual[el.dataset.h]=el.value;store()});
+}
+
+
+/* ---------- exams ---------- */
+const READY=["I am not prepared at all.","Not as prepared as I would like.","This could go either way.","I've totally got this!"];
+const MISS=["I misread the question or did not understand what it was asking.","I assumed more about the scenario than what was stated.","I added a \"what if\" to the scenario.","I misread the options.","I narrowed it to two options and chose the wrong one.","I did not know the content well enough.","I picked the correct answer first, then changed it.","I still think my original answer was correct."];
+const isExam=d=>d.type==='Exam'||d.type==='HESI';
+const ekey=d=>`${d.c.id}|${d.id}`;
+function examFind(key){const[cid,iid]=key.split('|');const c=course(cid);const it=c&&(c.items||[]).find(i=>i.id===iid);return it?{...it,c}:null}
+function examRec(key){if(!J.exams[key])J.exams[key]={ready:'',predicted:'',stress:'',actual:'',reaction:'',why:'',miss:{},impl:'',improved:'',challenging:'',other:''};return J.exams[key]}
+function examWindow(ex){const prev=(ex.c.items||[]).filter(i=>isExam(i)&&i.date&&i.date<ex.date).map(i=>i.date).sort().pop();return{from:prev||ex.c.start||'0000',to:ex.date}}
+function studyIn(from,to,cid){let act=0,pas=0,oth=0,n=0;const by={};Object.keys(J.weeks).forEach(k=>J.weeks[k].blocks.forEach(b=>{if(!b.date||b.date<from||b.date>=to)return;if(cid&&b.topic&&!b.topic.startsWith(cid+'|'))return;const m=parseFloat(b.actual)||0;if(!m)return;n++;
+  const s=STRATS.find(x=>x[0]===b.strategy);if(s&&s[1]==='active')act+=m;else if(s&&s[1]==='passive')pas+=m;else oth+=m;by[b.strategy||'Strategy not chosen']=(by[b.strategy||'Strategy not chosen']||0)+m}));
+  return{act,pas,oth,total:act+pas+oth,n,by}}
+function bindExamLinks(){document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{curE=b.dataset.ex;location.hash='exam';scrollTo(0,0)})}
+function examView(){
+  const ex=examFind(curE);if(!ex){location.hash='semester';return}
+  const r=examRec(curE);store();const t=iso(todayD()),win=examWindow(ex),st=studyIn(win.from,win.to,ex.c.id);
+  const u=(ex.c.units||[]).find(x=>x.id===ex.unitId);
+  const topt=sel=>`<option value="">Choose a topic</option>`+(u?tlist(u):(ex.c.units||[]).flatMap(x=>tlist(x))).map(x=>`<option${x.name===sel?' selected':''}>${esc(x.name)}</option>`).join('');
+  const diff=r.predicted!==''&&r.actual!==''?Math.round((parseFloat(r.predicted)-parseFloat(r.actual))*10)/10:null;
+  $('view').innerHTML=`
+  <div class="nav2"><button type="button" id="exBack">Back</button><div class="lbl"><b>${esc(ex.name)}</b>${esc(cname(ex.c))} · ${esc(fd(ex.date,{weekday:'long',month:'long',day:'numeric'}))}</div><span style="width:70px"></span></div>
+  <section class="card tint"><h2>Your Study for This Exam</h2>
+    <p class="hint">From your study log, ${esc(fd(win.from))} to the day before the exam.</p>
+    <div class="stats"><div class="stat"><b>${r1(st.total/60)}</b><span>Hours studied</span></div><div class="stat"><b>${st.act+st.pas?Math.round(st.act/(st.act+st.pas)*100)+'%':'None logged'}</b><span>On active strategies</span></div><div class="stat"><b>${st.n}</b><span>Study sessions</span></div></div>
+    ${Object.keys(st.by).length?`<details class="more"><summary>Time by strategy</summary>${Object.entries(st.by).sort((a,b)=>b[1]-a[1]).map(([n,m])=>`<div class="hrow"><span>${esc(n)}</span><span class="tr"><i style="width:${m/st.total*100}%"></i></span><span class="v">${r1(m/60)} h</span></div>`).join('')}</details>`:''}
+  </section>
+  <section class="card"><h2>Before the Exam</h2>
+    <h3>How prepared do you feel to be successful on this exam?</h3>${radios('ready',READY,r.ready)}
+    <h3><label for="pr" style="font-size:16px;font-weight:800">What score do you predict you will earn?</label></h3><div style="display:flex;align-items:center;gap:8px;max-width:180px"><input id="pr" type="number" min="0" max="100" step="1" inputmode="numeric" data-e="predicted" value="${esc(r.predicted)}"><span>%</span></div>
+    <h3><label for="sr" style="font-size:16px;font-weight:800">What will you do to stay calm and focused during this exam?</label></h3><textarea id="sr" data-e="stress">${esc(r.stress)}</textarea>
+  </section>
+  <section class="card"><h2>After the Exam</h2>
+    ${ex.date>t?'<p class="hint">Come back to this part after the exam.</p>':''}
+    <h3><label for="ac" style="font-size:16px;font-weight:800">Your score</label></h3><div style="display:flex;align-items:center;gap:8px;max-width:180px"><input id="ac" type="number" min="0" max="100" step="0.1" inputmode="decimal" data-e="actual" value="${esc(r.actual)}"><span>%</span></div>
+    <p class="cmp" id="cmp">${diff===null?'':diff>0?`You predicted ${esc(r.predicted)}% and scored ${esc(r.actual)}%. Your prediction was ${diff} points high.`:diff<0?`You predicted ${esc(r.predicted)}% and scored ${esc(r.actual)}%. Your prediction was ${-diff} points low.`:'Your prediction matched your score.'}</p>
+    <label for="re">Your first reaction to the exam. Was it easy or hard? How well did the questions match what you expected?</label><textarea id="re" data-e="reaction">${esc(r.reaction)}</textarea>
+    <label for="wy" style="margin-top:10px">How close was your prediction to your score? If it was not close, why do you think that is?</label><textarea id="wy" data-e="why">${esc(r.why)}</textarea>
+    <h3>Reasons for Missed Questions</h3><p class="hint">When you review this exam with your instructor, count the reason you missed each question.</p>
+    <div>${MISS.map((m,i)=>`<div class="tally"><span>${esc(m)}</span><span class="ctl"><button type="button" class="x" data-m="${i}" data-dv="-1" aria-label="One fewer">−</button><b id="mc${i}">${r.miss[i]||0}</b><button type="button" class="x" data-m="${i}" data-dv="1" aria-label="One more">+</button></span></div>`).join('')}</div>
+    <p class="hint" style="margin-top:8px" id="mtot">${Object.values(r.miss).reduce((a,b)=>a+b,0)} questions counted</p>
+  </section>
+  <section class="card"><h2>Unit Reflection</h2>
+    <h3>Looking back at this unit, how well did you use effective study and learning strategies?</h3>
+    <div class="scale" role="radiogroup">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<label><input type="radio" name="impl" value="${n}"${String(r.impl)===String(n)?' checked':''}>${n}</label>`).join('')}</div><p class="c" style="margin:4px 0 0">1 means not at all. 10 means all the time.</p>
+    <div class="g2" style="margin-top:12px"><div><label for="ei">One topic, concept, or skill you improved in</label><select id="ei" data-e="improved">${topt(r.improved)}</select></div><div><label for="ec">One topic, concept, or skill you still find challenging</label><select id="ec" data-e="challenging">${topt(r.challenging)}</select></div></div>
+    <label for="eo" style="margin-top:10px">What other challenges are affecting your learning or your results?</label><textarea id="eo" data-e="other">${esc(r.other)}</textarea>
+  </section>`;
+  const V=$('view');
+  $('exBack').onclick=()=>history.back();
+  V.querySelectorAll('[data-e]').forEach(el=>el.oninput=el.onchange=()=>{r[el.dataset.e]=el.value;store();
+    if(el.dataset.e==='predicted'||el.dataset.e==='actual'){const a=r.predicted,b=r.actual;const d2=a!==''&&b!==''?Math.round((parseFloat(a)-parseFloat(b))*10)/10:null;
+      $('cmp').textContent=d2===null?'':d2>0?`You predicted ${a}% and scored ${b}%. Your prediction was ${d2} points high.`:d2<0?`You predicted ${a}% and scored ${b}%. Your prediction was ${-d2} points low.`:'Your prediction matched your score.'}});
+  V.querySelectorAll('input[name=ready],input[name=impl]').forEach(el=>el.onchange=()=>{r[el.name]=el.value;store()});
+  V.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const i=b.dataset.m;r.miss[i]=Math.max(0,(r.miss[i]||0)+ +b.dataset.dv);store();$('mc'+i).textContent=r.miss[i];$('mtot').textContent=`${Object.values(r.miss).reduce((a,c)=>a+c,0)} questions counted`});
+}
+
+/* ---------- trends ---------- */
+function trendsView(){
+  const s=sem();if(!s.start){$('view').innerHTML='<p class="hint">Choose your courses on the Setup tab first.</p>';return}
+  const last=iso(sun(pd(clampDay(iso(todayD())))));
+  const keys=[];for(let d=sun(pd(s.start));iso(d)<=last||Object.keys(J.weeks).some(k=>k>=iso(d)&&J.weeks[k].blocks.length);d=add(d,7)){keys.push(iso(d));if(keys.length>30)break}
+  const exams=deadlines().filter(isExam);
+  const wk=keys.map(k=>{const w=J.weeks[k];let act=0,pas=0;const pl=w?studyMin(w,'planned')/60:0,dn=w?studyMin(w,'actual')/60:0;
+    if(w)w.blocks.forEach(b=>{const x=STRATS.find(y=>y[0]===b.strategy),m=parseFloat(b.actual)||0;if(x&&x[1]==='active')act+=m;else if(x&&x[1]==='passive')pas+=m});
+    const met=w?w.met.filter((m,i)=>w.goals[i]):[];
+    return{k,n:weekNo(k),pl,dn,act,pas,full:met.filter(m=>m==='Yes, fully').length,part:met.filter(m=>m==='Partially').length,no:met.filter(m=>m==='No').length,conf:w?CONF.indexOf(w.conf):-1,ex:exams.filter(e=>e.date>=k&&e.date<=iso(add(pd(k),6)))}});
+  const maxH=Math.max(1,...wk.map(x=>Math.max(x.pl,x.dn)));
+  const xl=`<div class="xl">${wk.map(x=>`<span class="${x.ex.length?'ex':''}" title="${x.ex.map(e=>esc(e.name)).join(', ')}">${x.n}</span>`).join('')}</div>`;
+  const anyData=wk.some(x=>x.pl||x.dn||x.full+x.part+x.no);
+  const rows=exams.filter(e=>e.date<=iso(add(todayD(),30))||J.exams[ekey(e)]).map(e=>{const r=J.exams[ekey(e)]||{},w=examWindow(e),st=studyIn(w.from,w.to,e.c.id);return{e,r,st}});
+  const tUse=ACT.map(([a,n])=>{const ws=keys.map(k=>J.weeks[k]).filter(w=>w&&w.actual[a]!==undefined&&w.actual[a]!=='');if(!ws.length)return null;
+    const av=ws.reduce((t,w)=>t+(parseFloat(w.actual[a])||0),0)/ws.length,pv=ws.reduce((t,w)=>t+(parseFloat(w.planned[a]!==undefined&&w.planned[a]!==''?w.planned[a]:J.typical[a])||0),0)/ws.length;return{n,av,pv}}).filter(Boolean);
+  const all=studyIn('0000','9999','');
+  $('view').innerHTML=`
+  ${anyData?'':'<p class="note">Your trends fill in as you plan, log study sessions, and reflect each week.</p>'}
+  <section class="card"><h2>Study Hours Each Week</h2>
+    <div class="chart" role="img" aria-label="Planned and completed study hours by week">${wk.map(x=>`<div class="col" title="Week ${x.n}: ${r1(x.dn)} of ${r1(x.pl)} planned hours"><div class="bars"><i class="pl" style="height:${x.pl/maxH*100}%"></i><i style="height:${x.dn/maxH*100}%"></i></div></div>`).join('')}</div>${xl}
+    <div class="key"><span><i class="pl"></i>Planned</span><span><i></i>Completed</span><span style="color:var(--pink);font-weight:800">Pink week numbers have an exam</span></div>
+  </section>
+  <section class="card"><h2>Active Study Each Week</h2><p class="hint">Share of your logged study time spent on active strategies, such as practice questions and writing down what you remember.</p>
+    <div class="chart" role="img" aria-label="Percent of study time on active strategies by week">${wk.map(x=>{const t=x.act+x.pas;return`<div class="col" title="Week ${x.n}: ${t?Math.round(x.act/t*100)+'% active':'none logged'}"><div class="bars"><i class="pk" style="height:${t?x.act/t*100:0}%;width:60%;max-width:18px"></i></div></div>`}).join('')}</div>${xl}
+  </section>
+  <section class="card"><h2>Goals and Confidence</h2>
+    <div class="chart" role="img" aria-label="Goals met by week">${wk.map(x=>`<div class="col" title="Week ${x.n}: ${x.full} fully, ${x.part} partly, ${x.no} not met"><div class="bars" style="flex-direction:column;justify-content:flex-end;align-items:center;gap:1px">${'<i class="mu" style="height:30%;width:60%;max-width:18px;border-radius:2px"></i>'.repeat(x.no)}${'<i class="pk" style="height:30%;width:60%;max-width:18px;border-radius:2px"></i>'.repeat(x.part)}${'<i style="height:30%;width:60%;max-width:18px;border-radius:2px"></i>'.repeat(x.full)}</div></div>`).join('')}</div>${xl}
+    <div class="key"><span><i></i>Met fully</span><span><i class="pk"></i>Partly</span><span><i class="mu"></i>Not met</span></div>
+    <h3>Confidence at the Start of Each Week</h3>
+    <div class="chart" style="height:90px" role="img" aria-label="Confidence by week">${wk.map(x=>`<div class="col" title="Week ${x.n}: ${x.conf>=0?esc(CONF[x.conf]):'not rated'}"><div class="bars"><i style="height:${x.conf>=0?(x.conf+1)/5*100:0}%;width:60%;max-width:18px"></i></div></div>`).join('')}</div>${xl}
+    <p class="c" style="margin:4px 0 0">Taller bars mean more confident.</p>
+  </section>
+  <section class="card"><h2>Before Each Exam</h2><p class="hint">Your study between exams, next to how prepared you felt, what you predicted, and what you scored.</p>
+    ${rows.length?rows.map(({e,r,st})=>{const t=st.act+st.pas,has=v=>v!==undefined&&v!=='';return`<div class="goalRow"><div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap"><b>${esc(e.name)}</b><button type="button" class="x" data-ex="${esc(ekey(e))}" style="min-height:32px;padding:2px 10px;font-size:14px">Exam page</button></div>
+      <div class="stats" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-top:8px"><div class="stat" style="background:var(--panel)"><b>${r1(st.total/60)}</b><span>Hours studied</span></div><div class="stat" style="background:var(--panel)"><b>${t?Math.round(st.act/t*100)+'%':'–'}</b><span>Active</span></div><div class="stat" style="background:var(--panel)"><b>${has(r.predicted)?esc(r.predicted)+'%':'–'}</b><span>Predicted</span></div><div class="stat" style="background:var(--panel)"><b>${has(r.actual)?esc(r.actual)+'%':'–'}</b><span>Scored</span></div></div>
+      ${r.ready?`<p class="c" style="margin:6px 0 0">Before the exam you felt: ${esc(r.ready)}</p>`:''}</div>`}).join(''):'<p class="hint">No exams yet.</p>'}
+    ${(()=>{const tal={};Object.values(J.exams).forEach(r=>Object.entries(r.miss||{}).forEach(([i,n])=>tal[i]=(tal[i]||0)+n));const tot=Object.values(tal).reduce((a,b)=>a+b,0);
+      return tot?`<h3>Why You Missed Questions, All Exams</h3>${Object.entries(tal).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(([i,n])=>`<div class="hrow"><span>${esc(MISS[i])}</span><span class="tr"><i class="pk" style="width:${n/tot*100}%"></i></span><span class="v">${n}</span></div>`).join('')}`:''})()}
+  </section>
+  <section class="card"><h2>Where Your Study Time Went</h2>
+    ${all.total?Object.entries(all.by).sort((a,b)=>b[1]-a[1]).map(([n,m])=>{const tag=(STRATS.find(x=>x[0]===n)||[])[1];return`<div class="hrow"><span>${esc(n)}</span><span class="tr"><i class="${tag==='passive'?'pk':''}" style="width:${m/all.total*100}%"></i></span><span class="v">${r1(m/60)} h</span></div>`}).join('')+'<div class="key"><span><i></i>Active or with others</span><span><i class="pk"></i>Passive</span></div>':'<p class="hint">No study time logged yet.</p>'}
+  </section>
+  ${tUse.length?`<section class="card"><h2>Your Time, Average Week</h2><p class="hint">For the weeks you entered actual hours in your reflection.</p>
+    <table class="tbl"><thead><tr><th>Activity</th><th class="n">Planned</th><th class="n">Actual</th></tr></thead><tbody>${tUse.map(x=>`<tr><td>${x.n}</td><td class="n">${r1(x.pv)}</td><td class="n"><b>${r1(x.av)}</b></td></tr>`).join('')}</tbody></table></section>`:''}`;
+  bindExamLinks();
 }
 
 /* ---------- journal file ---------- */
