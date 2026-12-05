@@ -288,8 +288,8 @@ function blockWarn(b,k){const out=[];if(b.topic&&b.date){const[cid,uid2]=b.topic
   if(b.strategy&&changingStrats(k).includes(b.strategy))out.push('You said you wanted to change this strategy.');return out.join(' ')}
 const sbtn=(attr,label)=>`<button type="button" class="x sm" ${attr}>${label}</button>`;
 function unitOf(exItem){return allEntries().find(e=>e.exam&&e.exam.id===exItem.id&&e.c.id===exItem.c.id)}
-function bindLinks(){document.querySelectorAll('[data-unit]').forEach(b=>b.onclick=ev=>{ev.preventDefault();curU=b.dataset.unit;usec=b.dataset.sec||null;if(location.hash==='#unit')show();else location.hash='unit';scrollTo(0,0)});
-  document.querySelectorAll('[data-wkgo]').forEach(b=>b.onclick=ev=>{ev.preventDefault();curW=b.dataset.wkgo;wmode=b.dataset.mode||null;step=0;if(location.hash==='#week')show();else location.hash='week';scrollTo(0,0)})}
+function bindLinks(){document.querySelectorAll('[data-unit]').forEach(b=>b.onclick=ev=>{ev.preventDefault();navCtx=b.dataset.unit;curU=b.dataset.unit;usec=b.dataset.sec||null;if(location.hash==='#unit')show();else location.hash='unit';scrollTo(0,0)});
+  document.querySelectorAll('[data-wkgo]').forEach(b=>b.onclick=ev=>{ev.preventDefault();navCtx=b.dataset.ctx||null;curW=b.dataset.wkgo;wmode=b.dataset.mode||null;step=0;if(location.hash==='#week')show();else location.hash='week';scrollTo(0,0)})}
 function keep(){scrollKeep=scrollY}
 
 /* ---------- up next ---------- */
@@ -323,20 +323,21 @@ function weekNav(){return`<div class="nav2"><button type="button" data-wk="-7">P
 function bindWeekNav(){document.querySelectorAll('[data-wk]').forEach(b=>b.onclick=()=>{curW=addI(curW,+b.dataset.wk);step=0;wmode=null;show();scrollTo(0,0)})}
 
 /* ---------- left menu ---------- */
-let openSet=null;
+let openSet=null,navCtx=null;const seenC=new Set();
+function ctxFor(k,d){const ins=allEntries().filter(e=>e.start&&e.end&&k>=sunI(e.start)&&k<=e.end);if(navCtx&&ins.some(e=>e.key===navCtx))return navCtx;const dd=d||k;const hit=ins.find(e=>dd>=e.start&&dd<=e.end)||ins.find(e=>e.end>=dd)||ins[0];return hit?hit.key:''}
 function renderNav(v){
-  const t=todayI(),here=v==='today'?'d:'+curD:v==='week'?'w:'+curW+':'+(wmode||''):v==='unit'?'u:'+curU+':'+(usec||''):v;
-  if(!openSet){openSet=new Set();J.courses.forEach(c=>openSet.add('c:'+c.id))}
+  const t=todayI(),cx=v==='today'?ctxFor(sunI(curD),curD):v==='week'?ctxFor(curW):'',here=v==='today'?'d:'+cx+':'+curD:v==='week'?'w:'+cx+':'+curW+':'+(wmode||''):v==='unit'?'u:'+curU+':'+(usec||''):v;
+  if(!openSet)openSet=new Set();J.courses.forEach(c=>{if(!seenC.has(c.id)){seenC.add(c.id);openSet.add('c:'+c.id)}});
   const focusK=v==='week'?curW:v==='today'?sunI(curD):null;
   J.courses.forEach(c=>entries(c).forEach(e=>{
     if(v==='unit'&&e.key===curU){openSet.add('c:'+c.id);openSet.add('u:'+e.key)}
-    if(focusK&&e.start&&e.end&&focusK>=sunI(e.start)&&focusK<=e.end){openSet.add('c:'+c.id);openSet.add('u:'+e.key);openSet.add('uw:'+e.key+':'+focusK)}}));
+    if(focusK&&e.key===cx){openSet.add('c:'+c.id);openSet.add('u:'+e.key);openSet.add('uw:'+e.key+':'+focusK)}}));
   const link=(id,attr,label,extra)=>`<a href="#" class="lk${here===id?' on':''}" ${attr}${here===id?' aria-current="page"':''}>${label}${extra?`<span class="tag">${extra}</span>`:''}</a>`;
   const det=(id,summary,inner)=>`<details data-open="${esc(id)}"${openSet.has(id)?' open':''}><summary>${summary}</summary><div class="kids">${inner}</div></details>`;
   const dayLabel=d=>{const ev=events(d),due=deadlines().filter(x=>x.date===d&&J.courses.includes(x.c));const tag=due.some(isExam)?'Exam':ev.some(e=>e.kind==='clinical')?'Clinical':ev.some(e=>e.kind==='class')?'Class':due.length?'Due':'';return{l:fd(d,{weekday:'short',month:'short',day:'numeric'}),tag}};
   const weekTree=(e,k)=>{const days=[...Array(7)].map((_,i)=>addI(k,i)).filter(d=>(!sem().start||d>=sem().start)&&(!sem().end||d<=sem().end));
     return det('uw:'+e.key+':'+k,`Week ${weekNo(k)} <span class="c">${esc(fd(k))}–${esc(fd(addI(k,6)))}</span>`,
-      link('w:'+k+':plan',`data-wkgo="${k}" data-mode="plan"`,'Plan your week')+days.map(d=>{const x=dayLabel(d);return link('d:'+d,`data-day="${d}"`,esc(x.l),x.tag)}).join('')+link('w:'+k+':review',`data-wkgo="${k}" data-mode="review"`,'Review your week'))};
+      link('w:'+e.key+':'+k+':plan',`data-wkgo="${k}" data-mode="plan" data-ctx="${esc(e.key)}"`,'Plan your week')+days.map(d=>{const x=dayLabel(d);return link('d:'+e.key+':'+d,`data-day="${d}" data-ctx="${esc(e.key)}"`,esc(x.l),x.tag)}).join('')+link('w:'+e.key+':'+k+':review',`data-wkgo="${k}" data-mode="review" data-ctx="${esc(e.key)}"`,'Review your week'))};
   const unitTree=e=>{const r=J.units[e.key]||{};const ks=[];if(e.start&&e.end)for(let k=sunI(e.start);k<=e.end;k=addI(k,7))ks.push(k);
     const st=e.exam&&e.exam.date<t?(has(r.actual)?esc(r.actual)+'%':'Score'):e.start&&e.start<=t?'Now':'';
     return det('u:'+e.key,`<span title="${esc(e.name)}">${esc(e.name.split(':')[0])}</span>${st?`<span class="tag">${st}</span>`:''}`,
@@ -345,7 +346,7 @@ function renderNav(v){
   {const on=$('side').querySelector('.lk.on');if(on&&innerWidth>860){const sb=$('side'),r=on.getBoundingClientRect(),q=sb.getBoundingClientRect();if(r.top<q.top||r.bottom>q.bottom)sb.scrollTop+=r.top-q.top-q.height/3}}
   $('side').querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)openSet.add(d.dataset.open);else openSet.delete(d.dataset.open)}));
   $('side').querySelectorAll('[data-go]').forEach(a=>a.onclick=ev=>{ev.preventDefault();if(a.dataset.go==='today'){curD=clampDay(todayI());curW=sunI(curD)}location.hash=a.dataset.go;if(location.hash==='#'+a.dataset.go)show();scrollTo(0,0)});
-  $('side').querySelectorAll('[data-day]').forEach(a=>a.onclick=ev=>{ev.preventDefault();curD=a.dataset.day;curW=sunI(curD);if(location.hash==='#today')show();else location.hash='today';scrollTo(0,0)});
+  $('side').querySelectorAll('[data-day]').forEach(a=>a.onclick=ev=>{ev.preventDefault();navCtx=a.dataset.ctx||null;curD=a.dataset.day;curW=sunI(curD);if(location.hash==='#today')show();else location.hash='today';scrollTo(0,0)});
   $('side').querySelectorAll('a[data-wkgo],a[data-unit]').forEach(a=>a.addEventListener('click',ev=>ev.preventDefault()));
 }
 
