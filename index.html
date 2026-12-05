@@ -6,110 +6,125 @@
 <title>Learning Journal</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap">
 <style>
-/* VOICE warm, steady, a planner a student keeps open all semester
-   IDEA the printed learning journal, with each fact written once
-   PICTURE the week: deadlines, plan, and log on one page
+/* VOICE warm, steady, a planner a student opens every day
+   IDEA the printed learning journal, turned to the page you need right now
+   PICTURE the Today card: what is happening and what to do
    COLOUR plum and pink from the printed journal on white
-   TYPE Nunito Sans; LAYOUT tabs on top, one reading column of cards */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16121b);--panel:light-dark(#f7f3fa,#211b28);--ink:light-dark(#221a2b,#efe9f4);--mute:light-dark(#62566e,#b6aac2);--line:light-dark(#ddd3e6,#3a3044);--plum:light-dark(#5b2a86,#c9a6ec);--pink:light-dark(#c2185b,#f48fb1);--soft:light-dark(#fbe7ef,#3a1f2c);--err:light-dark(#b3261e,#ffb4ab)}
+   TYPE Nunito Sans; LAYOUT tabs in order of use, one short screen at a time */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16121b);--panel:light-dark(#f7f3fa,#211b28);--ink:light-dark(#221a2b,#efe9f4);--mute:light-dark(#62566e,#b6aac2);--line:light-dark(#ddd3e6,#3a3044);--plum:light-dark(#5b2a86,#c9a6ec);--pink:light-dark(#c2185b,#f48fb1);--soft:light-dark(#fbe7ef,#3a1f2c);--sel:light-dark(#ece2f5,#33283f);--err:light-dark(#b3261e,#ffb4ab)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
-h1{font-size:clamp(28px,4vw,40px);line-height:1.08;margin:0;font-weight:800;color:var(--plum);text-wrap:balance}
-h2{font-size:20px;margin:0 0 8px;font-weight:800}h3{font-size:16px;margin:12px 0 6px;font-weight:800}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.08;margin:0;font-weight:800;color:var(--plum)}
+h2{font-size:20px;margin:0 0 8px;font-weight:800}h3{font-size:16px;margin:14px 0 6px;font-weight:800}
 input,select,textarea,button{font:inherit;font-size:16px;color:inherit}
 input,select,textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);min-height:44px}
-textarea{min-height:70px;resize:vertical}
+textarea{min-height:64px;resize:vertical}
 :focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 button{min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--plum);background:var(--bg);color:var(--plum);font-weight:700;cursor:pointer}
 button.main{background:var(--plum);color:var(--bg)}button.x{border-color:var(--line);color:var(--mute)}
 label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
 .hint{color:var(--mute);font-size:14px;margin:0 0 10px}.sr{position:absolute;left:-9999px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{button,nav.tabs,.file{display:none!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
 <style>
-.top{max-width:1000px;margin:auto;padding:clamp(20px,3vw,40px) max(5vw,16px) 0;display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
+.top{max-width:860px;margin:auto;padding:clamp(18px,3vw,32px) max(4vw,16px) 0;display:flex;flex-wrap:wrap;gap:10px;align-items:end;justify-content:space-between}
 .who{color:var(--mute);font-size:14px}
-.file{display:flex;flex-wrap:wrap;gap:8px}
-nav.tabs{max-width:1000px;margin:16px auto 0;padding:0 max(5vw,16px);display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line)}
-nav.tabs a{flex:none;padding:12px 16px;text-decoration:none;color:var(--mute);font-weight:700;border-bottom:3px solid transparent;min-height:44px}
+.file{display:flex;flex-wrap:wrap;gap:8px}.file button{min-height:40px;padding:6px 12px;font-size:15px}
+@media(max-width:520px){.top{align-items:center}.file button{font-size:13px;padding:4px 10px;min-height:36px}nav.tabs a{padding:12px 9px;font-size:15px}}
+nav.tabs{max-width:860px;margin:14px auto 0;padding:0 max(4vw,16px);display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line)}
+nav.tabs a{flex:none;padding:12px 14px;text-decoration:none;color:var(--mute);font-weight:700;border-bottom:3px solid transparent;min-height:44px}
 nav.tabs a[aria-current=page]{color:var(--plum);border-color:var(--pink)}
-main{max-width:1000px;margin:auto;padding:20px max(5vw,16px) 64px}
-.card{border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
+main{max-width:860px;margin:auto;padding:18px max(4vw,16px) 64px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
 .card.tint{background:var(--panel);border-color:transparent}
 .msg{font-size:14px;margin:8px 0}.msg.bad{color:var(--err)}.msg.ok{color:var(--plum)}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-@media(max-width:640px){.g2,.g3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.g2{grid-template-columns:minmax(0,1fr)}}
 </style>
 <header class="top">
   <div><h1>Learning Journal</h1><div class="who" id="who"></div></div>
   <div class="file">
-    <button type="button" class="main" id="saveJ">Save your journal file</button>
-    <button type="button" id="openJ">Open your journal file</button>
+    <button type="button" id="saveJ">Save your journal file</button>
+    <button type="button" id="openJ" class="x">Open your journal file</button>
     <input type="file" id="openJFile" accept=".json,application/json" class="sr" aria-label="Open your journal file">
   </div>
 </header>
 <nav class="tabs" aria-label="Journal sections">
-  <a href="#week" data-v="week">Week</a>
-  <a href="#semester" data-v="semester">Semester</a>
   <a href="#setup" data-v="setup">Setup</a>
+  <a href="#semester" data-v="semester">Semester</a>
+  <a href="#plan" data-v="plan">Plan Week</a>
+  <a href="#today" data-v="today">Today</a>
+  <a href="#reflect" data-v="reflect">Reflect</a>
 </nav>
-<div style="max-width:1000px;margin:auto;padding:0 max(5vw,16px)"><div id="msg" class="msg" role="status"></div></div>
+<div style="max-width:860px;margin:auto;padding:0 max(4vw,16px)"><div id="msg" class="msg" role="status"></div></div>
 
 <style>
-.tbl{width:100%;border-collapse:collapse;font-size:15px}
-.tbl th,.tbl td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
-.tbl th{font-size:13px;color:var(--mute);font-weight:700}
-.tbl td.n,.tbl th.n{text-align:right;white-space:nowrap}
-.tbl input{min-height:40px;max-width:110px;margin-left:auto;text-align:right}
-.tbl tr.auto td{color:var(--mute)}
-.tbl tfoot td{font-weight:800;border-bottom:0}
-.course{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px dashed var(--line)}
-.course:first-child{border-top:0}
-.drop{border:2px dashed var(--line);border-radius:14px;padding:28px;text-align:center}
-.wk{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:14px}
-.wk .lbl{text-align:center;flex:1}.wk .lbl b{display:block;font-size:22px;color:var(--plum)}
-.due{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:4px 12px;padding:8px 0;border-top:1px solid var(--line);align-items:baseline}
+.nav2{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:14px}
+.nav2 .lbl{text-align:center;flex:1}.nav2 .lbl b{display:block;font-size:21px;color:var(--plum);line-height:1.2}
+.steps{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.steps button{min-height:36px;padding:4px 10px;font-size:14px;border-color:var(--line);color:var(--mute)}
+.steps button[aria-current=step]{background:var(--plum);border-color:var(--plum);color:var(--bg)}
+.foot{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.due{display:grid;grid-template-columns:6.2em minmax(0,1fr) auto;gap:4px 12px;padding:9px 0;border-top:1px solid var(--line);align-items:baseline}
 .due:first-child{border-top:0}
-.due .d{font-weight:800;white-space:nowrap}.due .c{color:var(--mute);font-size:14px}
+.due .d{font-weight:800;white-space:nowrap}.c{color:var(--mute);font-size:14px}
 .pill{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--pink);font-size:13px;font-weight:800;white-space:nowrap}
 .pill.past{background:var(--panel);color:var(--mute)}
 .scale{display:flex;flex-wrap:wrap;gap:6px}
 .scale label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:44px;font-weight:600;cursor:pointer;margin:0}
-.scale input{width:auto;min-height:0}
-.scale label:has(input:checked){border-color:var(--plum);background:var(--panel);color:var(--plum)}
+.scale input{width:auto;min-height:0;accent-color:var(--plum)}
+.scale label:has(input:checked){border-color:var(--plum);background:var(--sel);color:var(--plum)}
 .scale.col{flex-direction:column;align-items:stretch}.scale.col label{border-radius:10px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.chips label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin:0;font-weight:600;cursor:pointer;min-height:40px}
-.chips input{width:auto;min-height:0}.chips label:has(input:checked){background:var(--plum);color:var(--bg);border-color:var(--plum)}
-.unitHd{font-size:14px;font-weight:800;color:var(--mute);margin:8px 0 4px}
-.day{border-top:1px solid var(--line);padding:12px 0}
-.day:first-of-type{border-top:0}
-.dayHd{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chips label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin:0;font-weight:600;font-size:15px;cursor:pointer;min-height:40px}
+.chips input{width:18px;min-height:18px;height:18px;accent-color:var(--plum)}
+.chips label:has(input:checked){background:var(--sel);color:var(--plum);border-color:var(--plum)}
+.sub{font-size:14px;font-weight:800;color:var(--mute);margin:12px 0 6px}
+details.more{margin-top:8px}details.more summary{cursor:pointer;color:var(--plum);font-weight:700;min-height:36px}
+.note{background:var(--soft);border-radius:10px;padding:10px 14px;margin:10px 0 0;font-size:15px}
+.note b{color:var(--pink)}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.tbl th{font-size:13px;color:var(--mute);font-weight:700}.tbl .n{text-align:right;white-space:nowrap}
+.tbl input{min-height:40px;max-width:100px;margin-left:auto;text-align:right}
+.tbl tr.auto td{color:var(--mute)}.tbl tfoot td{font-weight:800;border-bottom:0}
+.day{border-top:1px solid var(--line);padding:12px 0}.day:first-of-type{border-top:0}
+.dayHd{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-bottom:6px}
 .dayHd b{font-size:17px}.dayHd span{font-size:13px;color:var(--mute)}
-.blk{display:grid;grid-template-columns:2fr 2fr .9fr .9fr auto;gap:8px;align-items:end;margin-bottom:8px}
-@media(max-width:700px){.blk{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.blk .t,.blk .s{grid-column:1/-1}}
-.warn{grid-column:1/-1;font-size:13px;color:var(--err);margin-top:-4px}
-.task{display:grid;grid-template-columns:auto 2.4fr 1.4fr .9fr 1.2fr auto;gap:8px;align-items:end;margin-bottom:8px}
-.task .chk{width:24px;min-height:24px;height:24px;margin-bottom:10px}
-@media(max-width:700px){.task{grid-template-columns:auto minmax(0,1fr)}.task>div,.task>button{grid-column:2}}
+.blk{display:grid;grid-template-columns:2fr 2fr .9fr auto;gap:8px;align-items:end;margin-bottom:8px}
+@media(max-width:640px){.blk{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.blk .t,.blk .s{grid-column:1/-1}}
+.warn{grid-column:1/-1;font-size:13px;color:var(--err);margin-top:-2px}
 .ift{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr) auto;gap:8px;align-items:center;margin-bottom:8px}
 .ift b{color:var(--plum)}
 @media(max-width:640px){.ift{grid-template-columns:auto minmax(0,1fr)}.ift button{grid-column:2}}
 .care{columns:2;column-gap:20px}.care label{break-inside:avoid;display:flex;gap:8px;font-weight:400;font-size:15px;margin:0 0 6px;min-height:32px;align-items:center}
-.care input{width:20px;min-height:20px;height:20px}
-@media(max-width:640px){.care{columns:1}}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
-.stat{background:var(--panel);border-radius:10px;padding:12px}.stat b{display:block;font-size:24px;color:var(--plum);line-height:1.2}.stat span{font-size:13px;color:var(--mute)}
+.care input{width:20px;min-height:20px;height:20px;accent-color:var(--plum)}
+@media(max-width:600px){.care{columns:1}}
+.what{display:flex;flex-wrap:wrap;gap:8px}
+.what label{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:12px;padding:10px 14px;margin:0;font-size:16px;font-weight:800;cursor:pointer;min-height:48px}
+.what input{width:20px;min-height:20px;height:20px;accent-color:var(--plum)}
+.what label:has(input:checked){border-color:var(--plum);background:var(--sel);color:var(--plum)}
+.check label{display:flex;gap:10px;font-weight:400;font-size:15px;margin:0 0 8px;align-items:flex-start}
+.check input{width:20px;min-height:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--plum)}
+details.part{border-top:1px solid var(--line);padding:6px 0}
+details.part summary{cursor:pointer;font-weight:800;min-height:40px;display:flex;align-items:center;justify-content:space-between}
+details.part summary span{font-weight:600;color:var(--mute);font-size:14px}
+.sess{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.sess:first-child{border-top:0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:6px}
+.stat{background:var(--bg);border-radius:10px;padding:12px}.stat b{display:block;font-size:24px;color:var(--plum);line-height:1.2}.stat span{font-size:13px;color:var(--mute)}
 @media(max-width:600px){.stats{grid-template-columns:minmax(0,1fr)}}
-.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;display:flex;margin-top:6px}.bar i{display:block;height:100%;background:var(--plum)}.bar i+i{background:var(--pink)}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;display:flex;margin-top:6px}.bar i{display:block;height:100%;background:var(--plum)}.bar i+i{background:var(--pink)}
 .goalRow{padding:8px 0;border-top:1px dashed var(--line)}.goalRow:first-child{border-top:0}
-.note{background:var(--soft);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:15px}
-.wkgrp{margin:18px 0 4px;font-weight:800;color:var(--plum)}
-.wkgrp button{min-height:32px;padding:2px 10px;font-size:14px;margin-left:8px}
+.course{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px dashed var(--line)}
+.course:first-child{border-top:0}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center}
+.wkgrp{margin:18px 0 4px;font-weight:800;color:var(--plum);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.wkgrp button{min-height:34px;padding:2px 10px;font-size:14px}
 footer{color:var(--mute);font-size:13px;text-align:center;padding:24px}
 </style>
 <main id="view"></main>
@@ -118,7 +133,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:24px}
 <script>
 {
 const KEY='lj-student-journal';
-const ACT=[['class','Attending class'],['clinical','Attending clinical'],['family','Family and household responsibilities'],['work','Working'],['eat','Eating'],['sleep','Sleeping'],['hygiene','Personal hygiene'],['exercise','Exercise'],['leisure','Self-care and leisure'],['social','Socializing'],['faith','Religious practices'],['commute','Commuting'],['media','Social media use'],['other','Other']];
+const ACT=[['class','Attending class'],['clinical','Attending clinical, lab, or SimLab'],['family','Family and household responsibilities'],['work','Working'],['eat','Eating'],['sleep','Sleeping'],['hygiene','Personal hygiene'],['exercise','Exercise'],['leisure','Self-care and leisure'],['social','Socializing'],['faith','Religious practices'],['commute','Commuting'],['media','Social media use'],['other','Other']];
 const STRATS=[['Reading and taking notes','passive'],['Rereading notes or slides','passive'],['Watching videos','passive'],['Listening to podcasts','passive'],['Summarizing notes in your own words','active'],['Writing down everything you remember','active'],['Practice questions, including EAQs','active'],['Flashcards with spaced repetition','active'],['Completing case studies','active'],['Concept mapping','active'],['Teach-back','active'],['Writing your own quiz questions','active'],['Studying with a peer or group','other'],['Tutoring','other'],['Meeting with the course instructor','other']];
 const CARE=['Drink enough water','Eat healthy','Go to bed early or on time','Manage my time well','Practice mindfulness','Deep breathing exercises','Break large tasks into manageable steps','Use campus resources','Spend time with friends and family','Talk about myself positively','Set realistic goals and boundaries','Enforce the boundaries I set','Limit internet and social media distractions','Stop when I catch myself doomscrolling','Go outside','Exercise'];
 const CONF=['Not at all confident','Somewhat unconfident','Unsure','Somewhat confident','Very confident'];
@@ -126,6 +141,15 @@ const PLAN=['I did not follow my study plan at all.','I strayed from my study pl
 const FOCUS=['I was completely distracted.','I struggled to focus most of the time.','My focus came and went.','I was focused with occasional distractions.','I was fully engaged and focused.'];
 const SAT=['Very unsatisfied','Somewhat unsatisfied','Neither satisfied nor unsatisfied','Somewhat satisfied','Very satisfied'];
 const MET=['Yes, fully','Partially','No'];
+const CST=[['done','I made this change'],['active','Still working on it'],['dropped','No longer needed']];
+const PREP=['Not at all prepared.','Not as prepared as I would like to be.','I feel relatively prepared.',"I'm very prepared!"];
+const ENG=['Completely checked out','Easily distracted','Actively engaged','Super focused'];
+const LEC=[
+ ['Before reading and lecture',['I surveyed the assigned readings.','I identified the chapters, topics, and concepts to be discussed.','I considered how the topics relate to my goal of becoming a registered nurse.','I considered how these topics relate to what I already know and what I have seen in clinical practice.']],
+ ['While reading',['I actively read the assigned chapters to find the answers to the questions I developed while surveying them.','I paused after each section to recall key information and put the material into my own words.','I took notes on the most important information.','I used other key learning strategies.']],
+ ['After reading',['I answered all the questions I formed when I first surveyed the assigned readings.','I wrote questions for my instructor on topics I did not fully understand.']],
+ ['During lecture',['I listened actively to identify the answers to my questions.','I took notes on the most essential information.','I asked questions when something was unclear.','When I became distracted, I brought my attention back to the task at hand.']],
+ ['After lecture',['I practiced retrieving what we learned today by writing down everything I could remember on a blank page as soon after class as possible.','I summarized my notes in my own words.','I made a plan to review and study what I learned today.']]];
 const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -136,249 +160,294 @@ const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const sun=d=>add(d,-d.getDay());
 const fd=(s,o)=>{const d=typeof s==='string'?pd(s):s;return d?d.toLocaleDateString(undefined,o||{month:'short',day:'numeric'}):''};
 const mins=(a,b)=>{if(!a||!b)return 0;const[h1,m1]=a.split(':').map(Number),[h2,m2]=b.split(':').map(Number);return Math.max(0,h2*60+m2-h1*60-m1)};
+const tm=s=>{if(!s)return'';const[h,m]=s.split(':').map(Number);return`${(h+11)%12+1}:${String(m).padStart(2,'0')} ${h<12?'am':'pm'}`};
 const r1=n=>Math.round(n*10)/10;
-const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
-const daysTo=s=>Math.round((pd(s)-today())/864e5);
-const blank=()=>({kind:'learning-journal',version:1,name:'',courses:[],typical:{},weeks:{},fileSaved:''});
-let J=blank(),cur=null,catalog=null;
+const todayD=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const between=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const blank=()=>({kind:'learning-journal',version:2,name:'',courses:[],typical:{},weeks:{},days:{},cstat:{},catalog:null});
+let J=blank(),catalog=null,curW=null,curD=null,step=0,scrollKeep=null;
 try{const s=localStorage.getItem(KEY);if(s)J=Object.assign(blank(),JSON.parse(s))}catch(e){}
 if(J.catalog)catalog=J.catalog;
 let dl=null;
 try{if(window.claude&&claude.use)claude.use('downloads').then(x=>{dl=x}).catch(()=>{})}catch(e){}
 
 function store(){try{localStorage.setItem(KEY,JSON.stringify(J))}catch(e){}}
-function msg(t,ok){$('msg').textContent=t;$('msg').className='msg '+(ok?'ok':'bad')}
-function cname(c){return c?(c.number||c.title):''}
-function course(id){return J.courses.find(c=>c.id===id)}
-function sem(){const s=J.courses.map(c=>c.start).filter(Boolean).sort(),e=J.courses.map(c=>c.end).filter(Boolean).sort();return{start:s[0]?pd(s[0]):null,end:e.length?pd(e[e.length-1]):null}}
-function weekNo(k){const s=sem().start;return s?Math.floor((pd(k)-sun(s))/(7*864e5))+1:null}
-function topics(){const out=[];J.courses.forEach(c=>(c.units||[]).forEach(u=>(u.topics||[]).forEach(t=>out.push({key:`${c.id}|${u.id}|${t}`,c,u,t}))));return out}
-function topicName(k){const t=topics().find(x=>x.key===k);return t?t.t:(k?k.split('|')[2]+' (no longer in the course)':'')}
-function deadlines(){const out=[];J.courses.forEach(c=>(c.items||[]).forEach(i=>out.push({...i,c})));return out.filter(i=>i.date).sort((a,b)=>a.date.localeCompare(b.date))}
-function unitExam(cid,uid2){const c=course(cid);if(!c)return null;return (c.items||[]).filter(i=>i.unitId===uid2&&i.date&&(i.type==='Exam'||i.type==='HESI')).sort((a,b)=>a.date.localeCompare(b.date))[0]||null}
-function dayEvents(date){const d=pd(date),ev=[];J.courses.forEach(c=>{if(c.start&&c.end&&(d<pd(c.start)||d>pd(c.end)))return;(c.meetings||[]).forEach(m=>{if(+m.day===d.getDay())ev.push({t:`${cname(c)} ${m.label||'class'}`,m:mins(m.start,m.end),kind:'class'})});(c.clinicals||[]).forEach(m=>{if(m.date===date)ev.push({t:`${cname(c)} ${m.label||'clinical'}`,m:mins(m.start,m.end),kind:'clinical'})})});return ev}
-function autoHours(k){let cl=0,cn=0;for(let i=0;i<7;i++){dayEvents(iso(add(pd(k),i))).forEach(e=>{if(e.kind==='class')cl+=e.m;else cn+=e.m})}return{class:r1(cl/60),clinical:r1(cn/60)}}
-function typicalClass(){let m=0;J.courses.forEach(c=>(c.meetings||[]).forEach(x=>m+=mins(x.start,x.end)));return r1(m/60)}
+function msg(t,ok){$('msg').textContent=t||'';$('msg').className='msg '+(ok?'ok':'bad')}
+const cname=c=>c?(c.number||c.title):'';
+const course=id=>J.courses.find(c=>c.id===id);
+const tlist=u=>(u.topics||[]).map(t=>typeof t==='string'?{name:t,date:''}:t);
+function sem(){const s=J.courses.map(c=>c.start).filter(Boolean).sort(),e=J.courses.map(c=>c.end).filter(Boolean).sort();return{start:s[0]||null,end:e.length?e[e.length-1]:null}}
+function weekNo(k){const s=sem().start;return s?Math.floor((pd(k)-sun(pd(s)))/(7*864e5))+1:''}
+function clampDay(d){const s=sem();if(s.start&&d<s.start)return s.start;if(s.end&&d>s.end)return s.end;return d}
+const tkey=(c,u,t)=>`${c.id}|${u.id}|${t}`;
+function allTopics(){const o=[];J.courses.forEach(c=>(c.units||[]).forEach(u=>tlist(u).forEach(t=>o.push({key:tkey(c,u,t.name),c,u,t:t.name,date:t.date}))));return o}
+function topicName(k){const t=allTopics().find(x=>x.key===k);return t?t.t:(k?k.split('|')[2]:'')}
+function deadlines(){const o=[];J.courses.forEach(c=>(c.items||[]).forEach(i=>o.push({...i,c})));return o.filter(i=>i.date).sort((a,b)=>a.date.localeCompare(b.date))}
+function unitExam(c,u){return(c.items||[]).filter(i=>i.unitId===u.id&&i.date&&(i.type==='Exam'||i.type==='HESI')).sort((a,b)=>a.date.localeCompare(b.date))[0]||null}
+function activeUnits(wk){const ws=wk,we=iso(add(pd(wk),6)),out=[];
+  J.courses.forEach(c=>(c.units||[]).forEach(u=>{const ex=unitExam(c,u),first=tlist(u).map(t=>t.date).filter(Boolean).sort()[0];
+    if((!ex||ex.date>=ws)&&(!first||first<=we))out.push({c,u,ex})}));
+  return out}
+function events(date){const d=pd(date),ev=[];J.courses.forEach(c=>{if(c.start&&c.end&&(date<c.start||date>c.end))return;
+  (c.meetings||[]).forEach(m=>{if(+m.day===d.getDay())ev.push({kind:'class',t:`${cname(c)} ${m.label||'class'}`,time:`${tm(m.start)}–${tm(m.end)}`,m:mins(m.start,m.end)})});
+  (c.clinicals||[]).forEach(m=>{if(m.date===date)ev.push({kind:'clinical',t:`${cname(c)} ${m.label||'clinical'}`,time:`${tm(m.start)}–${tm(m.end)}`,m:mins(m.start,m.end)})})});return ev}
+function autoHours(k){let cl=0,cn=0;for(let i=0;i<7;i++)events(iso(add(pd(k),i))).forEach(e=>{if(e.kind==='class')cl+=e.m;else cn+=e.m});return{class:r1(cl/60),clinical:r1(cn/60)}}
 function week(k){
-  if(!J.weeks[k]){
-    const prev=Object.keys(J.weeks).filter(x=>x<k).sort().pop();const p=prev?J.weeks[prev]:null;
-    J.weeks[k]={goals:['','',''],met:['','',''],conf:'',why:'',planned:{},actual:{},topics:[],blocks:[],tasks:[],
-      ifthen:p&&p.ifthen.length?p.ifthen.map(x=>({...x,id:uid()})):[{id:uid(),if:'',then:''}],
-      care:p?[...p.care]:[],reward:'',well:'',refl:{plan:'',focus:'',sat:'',improved:'',challenging:'',worked:[],change:[],note:''}};
-  }
-  return J.weeks[k];
-}
-function studyMin(w,f){return w.blocks.reduce((s,b)=>s+(parseFloat(b[f])||0),0)}
+  if(!J.weeks[k]){const prev=Object.keys(J.weeks).filter(x=>x<k).sort().pop(),p=prev?J.weeks[prev]:null;
+    J.weeks[k]={goals:['','',''],met:['','',''],conf:'',why:'',planned:{},actual:{},topics:[],blocks:[],
+      ifthen:p&&p.ifthen.length?p.ifthen.map(x=>({...x,id:uid()})):[{id:uid(),if:'',then:''}],care:p?[...p.care]:[],reward:'',well:'',
+      refl:{plan:'',focus:'',sat:'',improved:'',challenging:'',worked:[],change:[],note:''}}}
+  return J.weeks[k]}
+function dayRec(d){if(!J.days[d]){const ev=events(d);J.days[d]={what:{lecture:ev.some(e=>e.kind==='class'),study:week(iso(sun(pd(d)))).blocks.some(b=>b.date===d),clinical:ev.some(e=>e.kind==='clinical')},lec:{},prep:'',eng:'',learned:'',question:'',related:'',cgoal:'',cwell:'',cnext:''}}return J.days[d]}
+const openChange=(x,k)=>J.weeks[x].refl.change.length&&(!J.cstat[x]||J.cstat[x].s==='active'||(k&&J.cstat[x].at===k));
+function changesFor(k){return Object.keys(J.weeks).filter(x=>x<k&&openChange(x,k)).sort().map(x=>({k:x,list:J.weeks[x].refl.change,note:J.weeks[x].refl.note,st:J.cstat[x]}))}
+const liveChanges=k=>Object.keys(J.weeks).filter(x=>x<k&&J.weeks[x].refl.change.length&&(!J.cstat[x]||J.cstat[x].s==='active')).sort();
+function changeNote(k){const a=liveChanges(k);if(!a.length)return'';
+  return`<div class="note"><b>You are working on changing:</b> ${a.map(x=>esc(J.weeks[x].refl.change.join(', '))+(J.weeks[x].refl.note?`. Instead: ${esc(J.weeks[x].refl.note)}`:'')).join('; ')}</div>`}
+const changingStrats=k=>liveChanges(k).flatMap(x=>J.weeks[x].refl.change);
+function radios(name,opts,val,col){return`<div class="scale${col?' col':''}" role="radiogroup">${opts.map(o=>{const[v,l]=Array.isArray(o)?o:[o,o];return`<label><input type="radio" name="${name}" value="${esc(v)}"${val===v?' checked':''}>${esc(l)}</label>`}).join('')}</div>`}
+function stratOptions(sel){return`<option value="">Choose a strategy</option>`+STRATS.map(([n])=>`<option${n===sel?' selected':''}>${esc(n)}</option>`).join('')}
+function topicOptions(k,sel){const w=week(k),au=activeUnits(k),mine=w.topics;
+  let h=`<option value="">Choose a topic</option>`;
+  if(mine.length)h+=`<optgroup label="Your topics this week">${mine.map(x=>`<option value="${esc(x)}"${x===sel?' selected':''}>${esc(topicName(x))}</option>`).join('')}</optgroup>`;
+  au.forEach(({c,u})=>{const ts=tlist(u).filter(t=>!mine.includes(tkey(c,u,t.name)));if(ts.length)h+=`<optgroup label="${esc(cname(c)+' · '+u.name)}">${ts.map(t=>{const v=tkey(c,u,t.name);return`<option value="${esc(v)}"${v===sel?' selected':''}>${esc(t.name)}</option>`}).join('')}</optgroup>`});
+  if(sel&&!h.includes(`value="${esc(sel)}"`))h+=`<option value="${esc(sel)}" selected>${esc(topicName(sel))}</option>`;
+  return h}
+function blockWarn(b,k){const out=[];if(b.topic&&b.date){const[cid,uid2]=b.topic.split('|');const c=course(cid);const u=c&&(c.units||[]).find(x=>x.id===uid2);const ex=c&&u&&unitExam(c,u);if(ex&&b.date>ex.date)out.push(`This session is after ${ex.name} on ${fd(ex.date)}.`)}
+  if(b.strategy&&changingStrats(k).includes(b.strategy))out.push('You said you wanted to change this strategy.');return out.join(' ')}
+const studyMin=(w,f,date)=>w.blocks.filter(b=>!date||b.date===date).reduce((s,b)=>s+(parseFloat(b[f])||0),0);
+function keep(){scrollKeep=scrollY}
 
-/* ---------- views ---------- */
+/* ---------- router ---------- */
 function show(){
-  const v=(location.hash||'').slice(1);
-  const view=!J.courses.length?'setup':(['week','semester','setup'].includes(v)?v:'week');
-  if(location.hash!=='#'+view)history.replaceState(null,'','#'+view);
-  document.querySelectorAll('nav.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===view?'page':'false'));
+  let v=(location.hash||'').slice(1);
+  if(!J.courses.length)v='setup';else if(!['setup','semester','plan','today','reflect'].includes(v))v='today';
+  if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);
+  document.querySelectorAll('nav.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===v?'page':'false'));
   $('who').textContent=J.name?`${J.name}'s journal`:'';
-  if(view==='setup')setupView();else if(view==='semester')semView();else weekView();
+  if(!curD)curD=clampDay(iso(todayD()));if(!curW)curW=iso(sun(pd(curD)));
+  ({setup:setupView,semester:semView,plan:planView,today:todayView,reflect:reflectView})[v]();
+  if(scrollKeep!==null){scrollTo(0,scrollKeep);scrollKeep=null}
 }
+function weekNav(){return`<div class="nav2"><button type="button" data-wk="-7">Previous</button><div class="lbl"><b>Week ${weekNo(curW)}</b>${esc(fd(curW))} to ${esc(fd(add(pd(curW),6)))}</div><button type="button" data-wk="7">Next</button></div>`}
+function bindWeekNav(){document.querySelectorAll('[data-wk]').forEach(b=>b.onclick=()=>{curW=iso(add(pd(curW),+b.dataset.wk));step=0;show();scrollTo(0,0)})}
 
+/* ---------- setup ---------- */
 function setupView(){
-  const tc=typicalClass();
+  const tc=autoHours(curW).class;
   let tot=tc;ACT.forEach(([k])=>{if(k!=='class'&&k!=='clinical')tot+=parseFloat(J.typical[k])||0});
   $('view').innerHTML=`
   <section class="card"><h2>Your Name</h2><label for="nm" class="sr">Your name</label><input id="nm" value="${esc(J.name)}" autocomplete="name"></section>
   <section class="card"><h2>Your Courses</h2>
-  ${catalog?`<p class="hint">Choose the courses you are taking this semester. Course dates update on their own each time you open your journal${catalog.updated?`. Last updated ${esc(new Date(catalog.updated).toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'}))}`:''}.</p>
-    <div class="chips" style="flex-direction:column">${catalog.courses.map(c=>`<label><input type="checkbox" data-take="${esc(c.id)}"${J.courses.some(x=>x.id===c.id)?' checked':''}><span><b>${esc(c.number)}</b> ${esc(c.title)}</span></label>`).join('')}</div>`:`
-    <p class="hint">Upload the course file for each course you are taking this semester. If your instructor changes a date, upload the updated course file and your journal will use the new dates.</p>
-    ${J.courses.map(c=>`<div class="course"><div><b>${esc(c.number)}</b> ${esc(c.title)}<div class="hint" style="margin:0">${esc(fd(c.start,{month:'short',day:'numeric',year:'numeric'}))} to ${esc(fd(c.end,{month:'short',day:'numeric',year:'numeric'}))}${c.updated?` · course file updated ${esc(new Date(c.updated).toLocaleDateString())}`:''}</div></div><button type="button" class="x" data-rmc="${esc(c.id)}">Remove</button></div>`).join('')}
-    <div class="drop" style="margin-top:12px"><button type="button" class="main" id="upC">Upload a course file</button><input type="file" id="upCFile" accept=".json,application/json" multiple class="sr" aria-label="Upload a course file"><p class="hint" style="margin:10px 0 0">You can upload more than one at a time.</p></div>`}
+  ${catalog?`<p class="hint">Choose the courses and sections you are taking this semester. Course dates update on their own each time you open your journal.</p>
+    <div class="chips" style="flex-direction:column;align-items:stretch">${catalog.courses.map(c=>`<label><input type="checkbox" data-take="${esc(c.id)}"${J.courses.some(x=>x.id===c.id)?' checked':''}><span><b>${esc(c.number)}</b> ${esc(c.title)}</span></label>`).join('')}</div>`:`
+    <p class="hint">Upload the course file for each course you are taking this semester.</p>
+    ${J.courses.map(c=>`<div class="course"><div><b>${esc(c.number)}</b> ${esc(c.title)}</div><button type="button" class="x" data-rmc="${esc(c.id)}">Remove</button></div>`).join('')}
+    <div class="drop" style="margin-top:12px"><button type="button" class="main" id="upC">Upload a course file</button><input type="file" id="upCFile" accept=".json,application/json" multiple class="sr" aria-label="Upload a course file"></div>`}
   </section>
   <section class="card"><h2>Your Typical Week</h2>
-    <p class="hint">Estimate the hours you spend on each activity in a typical week. Each week of your journal starts from these hours, and you can change them for that week.</p>
+    <p class="hint">Estimate the hours you spend on each activity in a typical week. Each week's plan starts from these hours, and you can change them for that week.</p>
     <table class="tbl"><thead><tr><th>Activity</th><th class="n">Hours per week</th></tr></thead><tbody>
     ${ACT.map(([k,n])=>k==='class'?`<tr class="auto"><td>${n}</td><td class="n">${tc} from your courses</td></tr>`:k==='clinical'?`<tr class="auto"><td>${n}</td><td class="n">Set each week from your courses</td></tr>`:`<tr><td><label for="ty-${k}" style="font-weight:400;font-size:15px;margin:0">${n}</label></td><td class="n"><input id="ty-${k}" type="number" min="0" max="168" step="0.5" inputmode="decimal" data-ty="${k}" value="${esc(J.typical[k]??'')}"></td></tr>`).join('')}
     </tbody><tfoot><tr><td>Total</td><td class="n" id="tyTot">${r1(tot)}</td></tr><tr><td>Hours left for studying</td><td class="n" id="tyLeft">${r1(168-tot)}</td></tr></tfoot></table>
-  </section>`;
+  </section>
+  ${J.courses.length?`<div class="foot"><span></span><button type="button" class="main" id="toPlan">Plan your week</button></div>`:''}`;
   $('nm').oninput=e=>{J.name=e.target.value;store();$('who').textContent=J.name?`${J.name}'s journal`:''};
+  if($('toPlan'))$('toPlan').onclick=()=>{step=0;location.hash='plan'};
   $('view').querySelectorAll('[data-take]').forEach(el=>el.onchange=()=>{const id=el.dataset.take;
     if(el.checked){const c=catalog.courses.find(x=>x.id===id);if(c&&!J.courses.some(x=>x.id===id))J.courses.push(c)}else J.courses=J.courses.filter(x=>x.id!==id);
-    store();const y=scrollY;show();scrollTo(0,y)});
-  if($('upC')){
-  $('upC').onclick=()=>$('upCFile').click();
-  $('upCFile').onchange=async e=>{
-    const done=[],bad=[];
-    for(const f of e.target.files){try{const d=JSON.parse(await f.text());
-      if(d.kind==='learning-journal-courses'){J.catalog=d;catalog=d;J.courses=J.courses.map(c=>d.courses.find(x=>x.id===c.id)||c);done.push(`Opened the course list in ${f.name}. Choose your courses below.`);continue}
-      if(d.kind!=='learning-journal-course')throw 0;
-      const i=J.courses.findIndex(c=>c.id===d.id);if(i>=0){J.courses[i]=d;done.push(`Updated ${cname(d)}`)}else{J.courses.push(d);done.push(`Added ${cname(d)}`)}}catch(err){bad.push(f.name)}}
-    store();if(location.hash!=='#setup')history.replaceState(null,'','#setup');show();msg([done.join('. '),bad.length?`${bad.join(', ')} is not a course file.`:''].filter(Boolean).join('. '),!bad.length);
-  };
-  }
-  $('view').querySelectorAll('[data-rmc]').forEach(b=>b.onclick=()=>{
-    if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Select again to remove';return}
-    J.courses=J.courses.filter(c=>c.id!==b.dataset.rmc);store();show()});
-  $('view').querySelectorAll('[data-ty]').forEach(i=>i.oninput=()=>{J.typical[i.dataset.ty]=i.value;store();
-    let t=tc;ACT.forEach(([k])=>{if(k!=='class'&&k!=='clinical')t+=parseFloat(J.typical[k])||0});$('tyTot').textContent=r1(t);$('tyLeft').textContent=r1(168-t)});
+    curD=null;curW=null;store();keep();show()});
+  if($('upC')){$('upC').onclick=()=>$('upCFile').click();
+    $('upCFile').onchange=async e=>{const done=[],bad=[];
+      for(const f of e.target.files){try{const d=JSON.parse(await f.text());
+        if(d.kind==='learning-journal-courses'){J.catalog=d;catalog=d;J.courses=J.courses.map(c=>d.courses.find(x=>x.id===c.id)||c);done.push('Choose your courses below.');continue}
+        if(d.kind!=='learning-journal-course')throw 0;const i=J.courses.findIndex(c=>c.id===d.id);if(i>=0)J.courses[i]=d;else J.courses.push(d);done.push(`Added ${cname(d)}.`)}catch(err){bad.push(f.name)}}
+      curD=null;curW=null;store();show();msg([...done,bad.length?`${bad.join(', ')} is not a course file.`:''].filter(Boolean).join(' '),!bad.length)}}
+  $('view').querySelectorAll('[data-rmc]').forEach(b=>b.onclick=()=>{if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Select again to remove';return}J.courses=J.courses.filter(c=>c.id!==b.dataset.rmc);store();show()});
+  $('view').querySelectorAll('[data-ty]').forEach(i=>i.oninput=()=>{J.typical[i.dataset.ty]=i.value;store();let t=tc;ACT.forEach(([k])=>{if(k!=='class'&&k!=='clinical')t+=parseFloat(J.typical[k])||0});$('tyTot').textContent=r1(t);$('tyLeft').textContent=r1(168-t)});
 }
 
+/* ---------- semester ---------- */
 function semView(){
-  const ds=deadlines();const groups={};ds.forEach(d=>{const k=iso(sun(pd(d.date)));(groups[k]=groups[k]||[]).push(d)});
-  $('view').innerHTML=`<section class="card"><h2>Semester Due Dates</h2><p class="hint">Every exam, quiz, and assignment from your courses.</p>
-  ${Object.keys(groups).sort().map(k=>`<div class="wkgrp">Week ${weekNo(k)} · ${esc(fd(k))} to ${esc(fd(add(pd(k),6)))}<button type="button" data-go="${k}">Open week</button></div>
-   ${groups[k].map(d=>{const n=daysTo(d.date);return`<div class="due"><span class="d">${esc(fd(d.date,{weekday:'short',month:'short',day:'numeric'}))}</span><span>${esc(d.name)} <span class="c">${esc(cname(d.c))} · ${esc(d.type)}${d.weight?` · ${esc(d.weight)}%`:''}</span></span>${n<0?'<span class="pill past">Done</span>':`<span class="pill">${n===0?'Today':n===1?'Tomorrow':n+' days'}</span>`}</div>`}).join('')}`).join('')||'<p>No due dates yet.</p>'}
+  const ds=deadlines(),g={};ds.forEach(d=>{const k=iso(sun(pd(d.date)));(g[k]=g[k]||[]).push(d)});const t=iso(todayD());
+  $('view').innerHTML=`<section class="card"><h2>Semester Due Dates</h2><p class="hint">Every exam, quiz, and assignment from your courses, by week.</p>
+  ${Object.keys(g).sort().map(k=>`<div class="wkgrp">Week ${weekNo(k)} · ${esc(fd(k))} to ${esc(fd(add(pd(k),6)))}<button type="button" data-go="${k}">Plan this week</button></div>
+   ${g[k].map(d=>`<div class="due"><span class="d">${esc(fd(d.date,{weekday:'short',month:'short',day:'numeric'}))}</span><span>${esc(d.name)} <span class="c">${esc(cname(d.c))}</span></span>${d.date<t?'<span class="pill past">Past</span>':'<span></span>'}</div>`).join('')}`).join('')||'<p>No due dates yet.</p>'}
   </section>`;
-  $('view').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{cur=b.dataset.go;location.hash='week'});
+  $('view').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{curW=b.dataset.go;step=0;location.hash='plan'});
 }
 
-function radios(name,opts,val,col){return`<div class="scale${col?' col':''}" role="radiogroup">${opts.map((o,i)=>`<label><input type="radio" name="${name}" value="${esc(o)}"${val===o?' checked':''}>${esc(o)}</label>`).join('')}</div>`}
-function topicOptions(w,sel){
-  const all=topics(),mine=all.filter(t=>w.topics.includes(t.key));
-  let h=`<option value="">Choose a topic</option>`;
-  if(mine.length)h+=`<optgroup label="This week's topics">${mine.map(t=>`<option value="${esc(t.key)}"${t.key===sel?' selected':''}>${esc(t.t)}</option>`).join('')}</optgroup>`;
-  J.courses.forEach(c=>(c.units||[]).forEach(u=>{const ts=(u.topics||[]).filter(t=>!w.topics.includes(`${c.id}|${u.id}|${t}`));if(ts.length)h+=`<optgroup label="${esc(cname(c)+' · '+u.name)}">${ts.map(t=>{const k=`${c.id}|${u.id}|${t}`;return`<option value="${esc(k)}"${k===sel?' selected':''}>${esc(t)}</option>`}).join('')}</optgroup>`}));
-  if(sel&&!all.some(t=>t.key===sel))h+=`<option value="${esc(sel)}" selected>${esc(topicName(sel))}</option>`;
-  return h;
-}
-function stratOptions(sel){return`<option value="">Choose a strategy</option>`+STRATS.map(([n])=>`<option${n===sel?' selected':''}>${esc(n)}</option>`).join('')}
-function blockWarn(b){if(!b.topic||!b.date)return'';const[c,u]=b.topic.split('|');const ex=unitExam(c,u);return ex&&b.date>ex.date?`This session is after ${ex.name} on ${fd(ex.date)}.`:''}
-
-function weekView(){
-  const s=sem();
-  if(!cur){const t=today();cur=iso(sun(s.start&&t<s.start?s.start:s.end&&t>s.end?s.end:t))}
-  const w=week(cur);store();
-  const days=[...Array(7)].map((_,i)=>iso(add(pd(cur),i)));
-  const due=deadlines().filter(d=>d.date>=days[0]&&d.date<=days[6]);
-  const soon=deadlines().filter(d=>d.date>days[6]&&d.date<=iso(add(pd(cur),20))&&(d.type==='Exam'||d.type==='HESI'));
-  const prevK=iso(add(pd(cur),-7)),prev=J.weeks[prevK];
-  const au=autoHours(cur);
-  const wkTopics=topics();
-  const units=[];J.courses.forEach(c=>(c.units||[]).forEach(u=>{if((u.topics||[]).length)units.push({c,u,ex:unitExam(c.id,u.id)})}));
-  units.sort((a,b)=>{const ad=a.ex&&a.ex.date>=days[0]?a.ex.date:'9',bd=b.ex&&b.ex.date>=days[0]?b.ex.date:'9';return ad.localeCompare(bd)});
-  $('view').innerHTML=`
-  <div class="wk"><button type="button" id="prevW" aria-label="Previous week">Previous</button><div class="lbl"><b>Week ${weekNo(cur)}</b>${esc(fd(days[0]))} to ${esc(fd(days[6]))}</div><button type="button" id="nextW" aria-label="Next week">Next</button></div>
-
-  <section class="card tint"><h2>This Week</h2>
-    ${prev&&prev.refl.change.length?`<div class="note"><b>Last week you wanted to change:</b> ${esc(prev.refl.change.join(', '))}${prev.refl.note?`. ${esc(prev.refl.note)}`:''}</div>`:''}
-    ${due.length?due.map(d=>`<div class="due"><span class="d">${esc(fd(d.date,{weekday:'short'}))}</span><span>${esc(d.name)} <span class="c">${esc(cname(d.c))} · ${esc(d.type)}</span></span><span class="pill${daysTo(d.date)<0?' past':''}">${esc(fd(d.date))}</span></div>`).join(''):'<p class="hint">Nothing is due this week.</p>'}
-    ${soon.length?`<h3>Coming Up</h3>${soon.map(d=>`<div class="due"><span class="d">${esc(fd(d.date,{weekday:'short'}))}</span><span>${esc(d.name)} <span class="c">${esc(cname(d.c))}</span></span><span class="pill">${daysTo(d.date)} days</span></div>`).join('')}`:''}
-  </section>
-
-  <section class="card"><h2>Weekly Goals</h2>
-    <p class="hint">What are your top three learning or study goals for this week? For example, finishing all planned tasks on time, or feeling balanced at the end of the week.</p>
+/* ---------- plan week ---------- */
+const STEPS=['Look ahead','Goals','Topics','Schedule','Plans'];
+function planView(){
+  const k=curW,w=week(k);store();
+  const days=[...Array(7)].map((_,i)=>iso(add(pd(k),i))),end=days[6];
+  let body='';
+  if(step===0){
+    const due=deadlines().filter(d=>d.date>=days[0]&&d.date<=end),soon=deadlines().filter(d=>d.date>end&&d.date<=iso(add(pd(k),20))&&(d.type==='Exam'||d.type==='HESI'));
+    const fixed=days.map(d=>({d,ev:events(d)})).filter(x=>x.ev.length);
+    body=`<h2>Look Ahead</h2>${changeNote(k)}
+    <h3>Due This Week</h3>${due.length?due.map(d=>`<div class="due"><span class="d">${esc(fd(d.date,{weekday:'short',month:'short',day:'numeric'}))}</span><span>${esc(d.name)} <span class="c">${esc(cname(d.c))}</span></span><span></span></div>`).join(''):'<p class="hint">Nothing is due this week.</p>'}
+    ${soon.length?`<h3>Exams Coming Up</h3>${soon.map(d=>`<div class="due"><span class="d">${esc(fd(d.date,{weekday:'short',month:'short',day:'numeric'}))}</span><span>${esc(d.name)} <span class="c">${esc(cname(d.c))}</span></span><span></span></div>`).join('')}`:''}
+    <h3>Class and Clinical This Week</h3>${fixed.length?fixed.map(x=>`<div class="due"><span class="d">${esc(fd(x.d,{weekday:'short'}))}</span><span>${x.ev.map(e=>`${esc(e.t)} <span class="c">${esc(e.time)}</span>`).join('<br>')}</span><span></span></div>`).join(''):'<p class="hint">No class or clinical this week.</p>'}`;
+  }else if(step===1){
+    body=`<h2>Goals</h2><p class="hint">What are your top three learning or study goals for this week? For example, finishing all planned tasks on time, or feeling balanced at the end of the week.</p>
     ${[0,1,2].map(i=>`<label for="g${i}" class="sr">Goal ${i+1}</label><input id="g${i}" data-w="goals.${i}" value="${esc(w.goals[i])}" placeholder="Goal ${i+1}" style="margin-bottom:8px">`).join('')}
     <h3>How confident are you that you will reach all of these goals?</h3>${radios('conf',CONF,w.conf)}
-    <h3><label for="why" style="font-size:16px;font-weight:800">What is one reason doing well this week matters to you?</label></h3><textarea id="why" data-w="why">${esc(w.why)}</textarea>
-  </section>
-
-  <section class="card"><h2>Time This Week</h2>
-    <p class="hint">Planned hours start from your typical week. Class and clinical hours come from your courses. Study hours come from your study plan and log below.</p>
-    <table class="tbl"><thead><tr><th>Activity</th><th class="n">Planned</th><th class="n">Actual</th></tr></thead><tbody>
-    ${ACT.map(([k,n])=>{const pv=w.planned[k]!==undefined&&w.planned[k]!==''?w.planned[k]:(k==='class'?au.class:k==='clinical'?au.clinical:J.typical[k]??'');return`<tr><td>${n}</td><td class="n"><input type="number" min="0" step="0.5" inputmode="decimal" aria-label="${n}, planned hours" data-h="planned.${k}" value="${esc(pv)}"></td><td class="n"><input type="number" min="0" step="0.5" inputmode="decimal" aria-label="${n}, actual hours" data-h="actual.${k}" value="${esc(w.actual[k]??'')}"></td></tr>`}).join('')}
-    <tr class="auto"><td>Studying</td><td class="n" id="stP"></td><td class="n" id="stA"></td></tr></tbody>
-    <tfoot><tr><td>Total of 168 hours</td><td class="n" id="totP"></td><td class="n" id="totA"></td></tr></tfoot></table>
-  </section>
-
-  <section class="card"><h2>Topics This Week</h2>
-    <p class="hint">Choose the topics you plan to study this week. They appear first when you plan study sessions.</p>
-    ${units.map(({c,u,ex})=>`<div class="unitHd">${esc(cname(c))} · ${esc(u.name)}${ex?` · ${esc(ex.name)} ${daysTo(ex.date)<0?'was':'is'} ${esc(fd(ex.date))}`:''}</div><div class="chips">${u.topics.map(t=>{const k=`${c.id}|${u.id}|${t}`;return`<label><input type="checkbox" data-tp="${esc(k)}"${w.topics.includes(k)?' checked':''}>${esc(t)}</label>`}).join('')}</div>`).join('')||'<p class="hint">Your course files have no topics yet.</p>'}
-  </section>
-
-  <section class="card"><h2>Study Plan and Log</h2>
-    <p class="hint">Plan each study session before the week starts. After each session, enter the minutes you actually studied.</p>
-    ${days.map((d,i)=>{const ev=dayEvents(d),dd=due.filter(x=>x.date===d),bl=w.blocks.filter(b=>b.date===d);return`<div class="day"><div class="dayHd"><b>${DAYS[i]} ${esc(fd(d))}</b>${ev.map(e=>`<span>${esc(e.t)}</span>`).join('')}${dd.map(x=>`<span class="pill">${esc(cname(x.c))} ${esc(x.name)}</span>`).join('')}</div>
-      ${bl.map(b=>{const wn=blockWarn(b);return`<div class="blk" data-b="${b.id}"><div class="t"><label for="bt${b.id}">Topic</label><select id="bt${b.id}" data-f="topic">${topicOptions(w,b.topic)}</select></div><div class="s"><label for="bs${b.id}">Strategy</label><select id="bs${b.id}" data-f="strategy">${stratOptions(b.strategy)}</select></div><div><label for="bp${b.id}">Planned min</label><input id="bp${b.id}" type="number" min="0" step="5" inputmode="numeric" data-f="planned" value="${esc(b.planned)}"></div><div><label for="ba${b.id}">Actual min</label><input id="ba${b.id}" type="number" min="0" step="5" inputmode="numeric" data-f="actual" value="${esc(b.actual)}"></div><button type="button" class="x" data-rb="${b.id}" aria-label="Remove this session">Remove</button>${wn?`<div class="warn">${esc(wn)}</div>`:''}</div>`}).join('')}
+    <h3><label for="why" style="font-size:16px;font-weight:800">What is one reason doing well this week matters to you?</label></h3><textarea id="why" data-w="why">${esc(w.why)}</textarea>`;
+  }else if(step===2){
+    const au=activeUnits(k),au2=new Set(au.map(x=>x.c.id+'|'+x.u.id));
+    const chip=(c,u,t)=>{const v=tkey(c,u,t.name);return`<label><input type="checkbox" data-tp="${esc(v)}"${w.topics.includes(v)?' checked':''}>${esc(t.name)}</label>`};
+    const others=J.courses.map(c=>(c.units||[]).filter(u=>!au2.has(c.id+'|'+u.id)&&tlist(u).length).map(u=>`<div class="sub">${esc(cname(c))} · ${esc(u.name)}</div><div class="chips">${tlist(u).map(t=>chip(c,u,t)).join('')}</div>`).join('')).join('');
+    body=`<h2>Topics</h2><p class="hint">Choose the topics you plan to study this week. They come first when you schedule study sessions.</p>
+    ${au.map(({c,u,ex})=>{const ts=tlist(u),now=ts.filter(t=>t.date&&t.date>=days[0]&&t.date<=end),before=ts.filter(t=>!t.date||t.date<days[0]),later=ts.filter(t=>t.date>end);
+      return`<div class="sub">${esc(cname(c))} · ${esc(u.name)}${ex?` · ${esc(ex.name)} ${esc(fd(ex.date,{weekday:'short',month:'short',day:'numeric'}))}`:''}</div>
+      ${now.length?`<div class="c" style="margin-bottom:4px">Taught this week</div><div class="chips">${now.map(t=>chip(c,u,t)).join('')}</div>`:''}
+      ${before.length?`<div class="c" style="margin-bottom:4px">Taught earlier in this unit</div><div class="chips">${before.map(t=>chip(c,u,t)).join('')}</div>`:''}
+      ${later.length?`<details class="more"><summary>Later in this unit (${later.length})</summary><div class="chips">${later.map(t=>chip(c,u,t)).join('')}</div></details>`:''}`}).join('')||'<p class="hint">No unit is in progress this week.</p>'}
+    ${others?`<details class="more"><summary>Topics from other units</summary>${others}</details>`:''}`;
+  }else if(step===3){
+    body=`<h2>Schedule</h2><p class="hint">Add the study sessions you plan for each day. On the day, you will log how long you actually studied on the Today tab.</p>
+    ${days.map((d,i)=>{const ev=events(d),dd=deadlines().filter(x=>x.date===d),bl=w.blocks.filter(b=>b.date===d);return`<div class="day"><div class="dayHd"><b>${DAYS[i]} ${esc(fd(d))}</b>${ev.map(e=>`<span>${esc(e.t)}, ${esc(e.time)}</span>`).join('')}${dd.map(x=>`<span class="pill">${esc(x.name)}</span>`).join('')}</div>
+      ${bl.map(b=>`<div class="blk" data-b="${b.id}"><div class="t"><label for="bt${b.id}">Topic</label><select id="bt${b.id}" data-f="topic">${topicOptions(k,b.topic)}</select></div><div class="s"><label for="bs${b.id}">Strategy</label><select id="bs${b.id}" data-f="strategy">${stratOptions(b.strategy)}</select></div><div><label for="bp${b.id}">Minutes</label><input id="bp${b.id}" type="number" min="0" step="5" inputmode="numeric" data-f="planned" value="${esc(b.planned)}"></div><button type="button" class="x" data-rb="${b.id}" aria-label="Remove this session">Remove</button><div class="warn">${esc(blockWarn(b,k))}</div></div>`).join('')}
       <button type="button" data-ab="${d}">Add a study session</button></div>`}).join('')}
-  </section>
-
-  <section class="card"><h2>Task List</h2>
-    <p class="hint">What tasks do you plan to finish this week?</p>
-    <div id="tasks">${w.tasks.map(t=>`<div class="task" data-t="${t.id}"><input type="checkbox" class="chk" data-f="done" aria-label="Done"${t.done?' checked':''}><div><label for="tt${t.id}">Task</label><input id="tt${t.id}" data-f="text" value="${esc(t.text)}"></div><div><label for="tc${t.id}">Course</label><select id="tc${t.id}" data-f="course"><option value="">None</option>${J.courses.map(c=>`<option value="${esc(c.id)}"${t.course===c.id?' selected':''}>${esc(cname(c))}</option>`).join('')}</select></div><div><label for="te${t.id}">Est. hours</label><input id="te${t.id}" type="number" min="0" step="0.5" data-f="est" value="${esc(t.est)}"></div><div><label for="td${t.id}">Planned date</label><input id="td${t.id}" type="date" min="${days[0]}" max="${days[6]}" data-f="date" value="${esc(t.date)}"></div><button type="button" class="x" data-rt="${t.id}" aria-label="Remove this task">Remove</button></div>`).join('')}</div>
-    <button type="button" id="addT">Add a task</button>
-  </section>
-
-  <section class="card"><h2>If-Then Plans</h2>
-    <p class="hint">What obstacles might keep you from studying or reaching your goals this week, and what will you do about them? Plans from last week start here so you can keep, change, or remove them.</p>
+    <p class="hint" style="margin-top:10px">Planned this week: <b id="plTot">${r1(studyMin(w,'planned')/60)}</b> hours</p>`;
+  }else{
+    const au=autoHours(k);
+    body=`<h2>Plans</h2>
+    <h3>If-Then Plans</h3><p class="hint">What might keep you from studying or reaching your goals this week, and what will you do about it? Last week's plans start here so you can keep, change, or remove them.</p>
     ${w.ifthen.map(p=>`<div class="ift" data-p="${p.id}"><b>If</b><input aria-label="If" data-f="if" value="${esc(p.if)}" placeholder="I get distracted during lecture"><b>I will</b><input aria-label="I will" data-f="then" value="${esc(p.then)}" placeholder="listen for the answers to test questions"><button type="button" class="x" data-rp="${p.id}" aria-label="Remove this plan">Remove</button></div>`).join('')}
     <button type="button" id="addP">Add a plan</button>
-  </section>
-
-  <section class="card"><h2>Self-Care and Stress Management</h2>
-    <div class="care">${CARE.map((c,i)=>`<label><input type="checkbox" data-care="${esc(c)}"${w.care.includes(c)?' checked':''}>${esc(c)}</label>`).join('')}</div>
-    <h3><label for="wl" style="font-size:16px;font-weight:800">Things you did well this week</label></h3><textarea id="wl" data-w="well" placeholder="Keep a running list as the week goes on">${esc(w.well||'')}</textarea>
+    <h3>Self-Care and Stress Management</h3><div class="care">${CARE.map(c=>`<label><input type="checkbox" data-care="${esc(c)}"${w.care.includes(c)?' checked':''}>${esc(c)}</label>`).join('')}</div>
     <h3><label for="rw" style="font-size:16px;font-weight:800">What is one small reward you can give yourself for reaching this week's goals?</label></h3><input id="rw" data-w="reward" value="${esc(w.reward)}">
-  </section>
+    <details class="more"><summary>Your time this week</summary><p class="hint">These start from your typical week. Change any that will be different this week.</p>
+    <table class="tbl"><thead><tr><th>Activity</th><th class="n">Planned hours</th></tr></thead><tbody>
+    ${ACT.map(([a,n])=>{const pv=w.planned[a]!==undefined&&w.planned[a]!==''?w.planned[a]:(a==='class'?au.class:a==='clinical'?au.clinical:J.typical[a]??'');return`<tr><td>${n}</td><td class="n"><input type="number" min="0" step="0.5" inputmode="decimal" aria-label="${n}, planned hours" data-h="planned.${a}" value="${esc(pv)}"></td></tr>`}).join('')}
+    <tr class="auto"><td>Studying, from your schedule</td><td class="n">${r1(studyMin(w,'planned')/60)}</td></tr></tbody></table></details>`;
+  }
+  $('view').innerHTML=`${weekNav()}<nav class="steps" aria-label="Planning steps">${STEPS.map((s,i)=>`<button type="button" data-st="${i}"${i===step?' aria-current="step"':''}>${i+1}. ${s}</button>`).join('')}</nav>
+  <section class="card">${body}<div class="foot">${step>0?'<button type="button" id="back">Back</button>':'<span></span>'}${step<4?`<button type="button" class="main" id="next">Next: ${STEPS[step+1]}</button>`:'<button type="button" class="main" id="done">Done planning</button>'}</div></section>`;
+  const V=$('view');bindWeekNav();
+  V.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{step=+b.dataset.st;show();scrollTo(0,0)});
+  if($('back'))$('back').onclick=()=>{step--;show();scrollTo(0,0)};
+  if($('next'))$('next').onclick=()=>{step++;show();scrollTo(0,0)};
+  if($('done'))$('done').onclick=()=>{const t=iso(todayD());curD=t>=k&&t<=end?t:k;location.hash='today'};
+  V.querySelectorAll('[data-w]').forEach(el=>el.oninput=()=>{const[a,b]=el.dataset.w.split('.');if(b!==undefined)w[a][+b]=el.value;else w[a]=el.value;store()});
+  V.querySelectorAll('input[name=conf]').forEach(el=>el.onchange=()=>{w.conf=el.value;store()});
+  V.querySelectorAll('[data-tp]').forEach(el=>el.onchange=()=>{const v=el.dataset.tp;w.topics=el.checked?[...w.topics.filter(x=>x!==v),v]:w.topics.filter(x=>x!==v);store()});
+  V.querySelectorAll('[data-ab]').forEach(b=>b.onclick=()=>{w.blocks.push({id:uid(),date:b.dataset.ab,topic:'',strategy:'',planned:'',actual:''});store();keep();show()});
+  V.querySelectorAll('.blk').forEach(r=>{const b=w.blocks.find(x=>x.id===r.dataset.b);r.querySelectorAll('[data-f]').forEach(el=>{el.oninput=el.onchange=()=>{b[el.dataset.f]=el.value;store();r.querySelector('.warn').textContent=blockWarn(b,k);if($('plTot'))$('plTot').textContent=r1(studyMin(w,'planned')/60)}})});
+  V.querySelectorAll('[data-rb]').forEach(b=>b.onclick=()=>{w.blocks=w.blocks.filter(x=>x.id!==b.dataset.rb);store();keep();show()});
+  V.querySelectorAll('.ift').forEach(r=>{const p=w.ifthen.find(x=>x.id===r.dataset.p);r.querySelectorAll('[data-f]').forEach(el=>el.oninput=()=>{p[el.dataset.f]=el.value;store()})});
+  V.querySelectorAll('[data-rp]').forEach(b=>b.onclick=()=>{w.ifthen=w.ifthen.filter(x=>x.id!==b.dataset.rp);store();keep();show()});
+  if($('addP'))$('addP').onclick=()=>{w.ifthen.push({id:uid(),if:'',then:''});store();keep();show()};
+  V.querySelectorAll('[data-care]').forEach(el=>el.onchange=()=>{const c=el.dataset.care;w.care=el.checked?[...w.care,c]:w.care.filter(x=>x!==c);store()});
+  V.querySelectorAll('[data-h]').forEach(el=>el.oninput=()=>{const[a,b]=el.dataset.h.split('.');w[a][b]=el.value;store()});
+}
 
-  <section class="card"><h2>Weekly Reflection</h2>
-    <div class="stats"><div class="stat"><b id="rP"></b><span>Study hours planned</span></div><div class="stat"><b id="rA"></b><span>Study hours completed</span></div><div class="stat"><b id="rAct"></b><span>Of logged time spent on active strategies</span><div class="bar" id="rBar"></div></div></div>
-    <h3>Did you meet your learning goals for this week?</h3>
-    ${[0,1,2].map(i=>`<div class="goalRow"><div style="margin-bottom:6px" data-gl="${i}">${esc(w.goals[i]||'Goal '+(i+1)+' (not written)')}</div>${radios('met'+i,MET,w.met[i])}</div>`).join('')}
+/* ---------- today ---------- */
+function todayView(){
+  const d=curD,k=iso(sun(pd(d))),w=week(k),r=dayRec(d);store();
+  const ev=events(d),due=deadlines().filter(x=>x.date===d),next=deadlines().filter(x=>x.date>d&&(x.type==='Exam'||x.type==='HESI'))[0];
+  const bl=w.blocks.filter(b=>b.date===d),cnt=i=>LEC[i][1].filter((_,j)=>r.lec[`${i}.${j}`]).length;
+  const lecAll=LEC.reduce((s,[,it])=>s+it.length,0),lecDone=LEC.reduce((s,_,i)=>s+cnt(i),0),nd=next?between(d,next.date):0;
+  $('view').innerHTML=`
+  <div class="nav2"><button type="button" data-dd="-1" aria-label="Previous day">Previous</button><div class="lbl"><b>${esc(fd(d,{weekday:'long',month:'long',day:'numeric'}))}</b>Week ${weekNo(k)}${next?` · ${esc(next.name)} in ${nd} day${nd===1?'':'s'}`:''}</div><button type="button" data-dd="1" aria-label="Next day">Next</button></div>
+  <section class="card tint">
+    ${ev.length||due.length?`${ev.map(e=>`<div class="due"><span class="d">${esc(e.time.split('–')[0])}</span><span>${esc(e.t)}</span><span></span></div>`).join('')}${due.map(x=>`<div class="due"><span class="d">Due</span><span>${esc(x.name)} <span class="c">${esc(cname(x.c))}</span></span><span></span></div>`).join('')}`:'<p class="hint" style="margin:0">No class, clinical, or due dates today.</p>'}
+    ${changeNote(iso(add(pd(k),7)))}
+  </section>
+  <section class="card"><h2>What Are You Doing Today?</h2>
+    <div class="what">${[['lecture','Lecture'],['study','Study session'],['clinical','Clinical, lab, or SimLab']].map(([v,l])=>`<label><input type="checkbox" data-what="${v}"${r.what[v]?' checked':''}>${l}</label>`).join('')}</div>
+  </section>
+  ${r.what.lecture?`<section class="card"><h2>Lecture</h2>
+    ${(()=>{const tt=allTopics().filter(t=>t.date===d&&J.courses.includes(t.c));return tt.length?`<p class="hint" style="font-size:15px"><b>Today's topics:</b> ${tt.map(t=>esc(t.t)).join(', ')}</p>`:''})()}
+    <h3>How prepared do you feel for today's class and readings?</h3>${radios('prep',PREP,r.prep)}
+    <h3>Checklists <span class="c" id="lecCount">${lecDone} of ${lecAll}</span></h3>
+    ${LEC.map(([t,items],i)=>`<details class="part"><summary>${t}<span>${cnt(i)} of ${items.length}</span></summary><div class="check">${items.map((x,j)=>`<label><input type="checkbox" data-lec="${i}.${j}"${r.lec[`${i}.${j}`]?' checked':''}>${esc(x)}</label>`).join('')}</div></details>`).join('')}
+    <h3>After Class</h3>
+    <label for="lrn">What are three things you learned during class or while reading today?</label><textarea id="lrn" data-d="learned">${esc(r.learned)}</textarea>
+    <label for="lq" style="margin-top:10px">What is one main question you have after today's class or readings?</label><textarea id="lq" data-d="question">${esc(r.question)}</textarea>
+    <label for="lrel" style="margin-top:10px">How did today's topics relate to something you already knew or saw in clinical?</label><textarea id="lrel" data-d="related">${esc(r.related)}</textarea>
+    <h3>How well did you stay focused and engaged?</h3>${radios('eng',ENG,r.eng)}
+  </section>`:''}
+  ${r.what.study?`<section class="card"><h2>Study Sessions</h2>
+    ${bl.length?bl.map(b=>`<div class="sess" data-b="${b.id}"><div><b>${esc(topicName(b.topic)||'Topic not chosen')}</b><div class="c">${esc(b.strategy||'Strategy not chosen')}${b.planned?` · planned ${esc(b.planned)} min`:' · not planned ahead'}</div>${blockWarn(b,k)?`<div class="warn">${esc(blockWarn(b,k))}</div>`:''}</div><div><label for="sa${b.id}">Minutes done</label><input id="sa${b.id}" type="number" min="0" step="5" inputmode="numeric" data-f="actual" value="${esc(b.actual)}"></div></div>`).join(''):'<p class="hint">You have no study sessions planned for today.</p>'}
+    <details class="more"${bl.length?'':' open'}><summary>Log a session you did not plan</summary>
+      <div class="g2" style="margin-top:8px"><div><label for="nt">Topic</label><select id="nt">${topicOptions(k,'')}</select></div><div><label for="ns">Strategy</label><select id="ns">${stratOptions('')}</select></div></div>
+      <div style="display:flex;gap:10px;align-items:end;margin-top:8px"><div style="max-width:140px"><label for="nm2">Minutes</label><input id="nm2" type="number" min="0" step="5" inputmode="numeric"></div><button type="button" id="addS">Add session</button></div><div id="sErr" class="msg bad" role="alert"></div></details>
+    <p class="hint" style="margin-top:12px">Today: <b id="todMin">${studyMin(w,'actual',d)}</b> of ${studyMin(w,'planned',d)} planned minutes</p>
+  </section>`:''}
+  ${r.what.clinical?`<section class="card"><h2>Clinical, Lab, or SimLab</h2>
+    <label for="cg">What do you want to practice or learn today?</label><textarea id="cg" data-d="cgoal">${esc(r.cgoal)}</textarea>
+    <label for="cw" style="margin-top:10px">After: What went well?</label><textarea id="cw" data-d="cwell">${esc(r.cwell)}</textarea>
+    <label for="cn" style="margin-top:10px">After: What will you practice before your next clinical?</label><textarea id="cn" data-d="cnext">${esc(r.cnext)}</textarea>
+  </section>`:''}
+  <section class="card"><h2><label for="wl" style="font-size:20px;font-weight:800;margin:0">Things You Did Well This Week</label></h2><textarea id="wl" placeholder="Keep a running list as the week goes on">${esc(w.well)}</textarea></section>`;
+  const V=$('view');
+  V.querySelectorAll('[data-dd]').forEach(b=>b.onclick=()=>{curD=iso(add(pd(curD),+b.dataset.dd));curW=iso(sun(pd(curD)));show();scrollTo(0,0)});
+  V.querySelectorAll('[data-what]').forEach(el=>el.onchange=()=>{r.what[el.dataset.what]=el.checked;store();keep();show()});
+  V.querySelectorAll('input[name=prep],input[name=eng]').forEach(el=>el.onchange=()=>{r[el.name]=el.value;store()});
+  V.querySelectorAll('[data-lec]').forEach(el=>el.onchange=()=>{r.lec[el.dataset.lec]=el.checked;store();const i=+el.dataset.lec.split('.')[0];el.closest('details').querySelector('summary span').textContent=`${cnt(i)} of ${LEC[i][1].length}`;$('lecCount').textContent=`${LEC.reduce((s,_,a)=>s+cnt(a),0)} of ${lecAll}`});
+  V.querySelectorAll('[data-d]').forEach(el=>el.oninput=()=>{r[el.dataset.d]=el.value;store()});
+  $('wl').oninput=e=>{w.well=e.target.value;store()};
+  V.querySelectorAll('.sess input[data-f]').forEach(el=>el.oninput=()=>{const b=w.blocks.find(x=>x.id===el.closest('.sess').dataset.b);b.actual=el.value;store();$('todMin').textContent=studyMin(w,'actual',d)});
+  if($('addS')){$('addS').onclick=()=>{const m=$('nm2').value;if(!$('nt').value||!m){$('sErr').textContent='Choose a topic and enter the minutes first.';return}
+    w.blocks.push({id:uid(),date:d,topic:$('nt').value,strategy:$('ns').value,planned:'',actual:m});store();keep();show()};
+    ['nt','nm2'].forEach(id=>$(id).addEventListener('input',()=>{$('sErr').textContent=''}))}
+}
+
+/* ---------- reflect ---------- */
+function reflectView(){
+  const k=curW,w=week(k);store();
+  const sp=studyMin(w,'planned')/60,sa=studyMin(w,'actual')/60;
+  let act=0,pas=0;w.blocks.forEach(b=>{const s=STRATS.find(x=>x[0]===b.strategy),m=parseFloat(b.actual)||0;if(s&&s[1]==='active')act+=m;else if(s&&s[1]==='passive')pas+=m});
+  const tot=act+pas,chg=changesFor(k),au=autoHours(k);
+  $('view').innerHTML=`${weekNav()}
+  <section class="card tint"><h2>Your Week</h2>
+    <div class="stats"><div class="stat"><b>${r1(sa)} of ${r1(sp)}</b><span>Planned study hours completed</span></div><div class="stat"><b>${tot?Math.round(act/tot*100)+'%':'None logged'}</b><span>Logged study time on active strategies</span>${tot?`<div class="bar" role="img" aria-label="${Math.round(act/tot*100)}% active, ${Math.round(pas/tot*100)}% passive"><i style="width:${act/tot*100}%"></i><i style="width:${pas/tot*100}%"></i></div>`:''}</div><div class="stat"><b>${w.blocks.filter(b=>parseFloat(b.actual)>0).length} of ${w.blocks.length}</b><span>Study sessions done</span></div></div>
+  </section>
+  ${chg.length?`<section class="card"><h2>Changes You Planned</h2>${chg.map(c=>`<div class="goalRow"><div style="margin-bottom:6px"><b>${esc(c.list.join(', '))}</b>${c.note?` <span class="c">Instead: ${esc(c.note)}</span>`:''} <span class="c">· from week ${weekNo(c.k)}</span></div>${radios('cs'+c.k,CST,c.st&&c.st.at===k?c.st.s:'')}</div>`).join('')}</section>`:''}
+  <section class="card"><h2>Goals</h2><p class="hint">Did you meet your learning goals for this week?</p>
+    ${[0,1,2].filter(i=>w.goals[i]).map(i=>`<div class="goalRow"><div style="margin-bottom:6px">${esc(w.goals[i])}</div>${radios('met'+i,MET,w.met[i])}</div>`).join('')||'<p class="hint">You did not write goals for this week. You can add them in Plan Week.</p>'}
+  </section>
+  <section class="card"><h2>Reflection</h2>
     <h3>Overall, how well did you stick to your study and learning plans?</h3>${radios('plan',PLAN,w.refl.plan,1)}
     <h3>Overall, how well were you able to concentrate when studying this week?</h3>${radios('focus',FOCUS,w.refl.focus,1)}
     <h3>How satisfied are you with the learning and study strategies you used?</h3>${radios('sat',SAT,w.refl.sat)}
-    <div class="g2" style="margin-top:12px">
-      <div><label for="imp">One topic you improved your knowledge about</label><select id="imp" data-r="improved">${topicOptions(w,w.refl.improved)}</select></div>
-      <div><label for="chal">One topic you still find challenging</label><select id="chal" data-r="challenging">${topicOptions(w,w.refl.challenging)}</select></div>
-    </div>
-    <h3>Which study and learning strategies worked well this week?</h3>
-    <div class="chips">${STRATS.map(([n])=>`<label><input type="checkbox" data-sw="worked" value="${esc(n)}"${w.refl.worked.includes(n)?' checked':''}>${esc(n)}</label>`).join('')}</div>
-    <h3>Which study and learning strategies would you like to change going forward?</h3>
-    <div class="chips">${STRATS.map(([n])=>`<label><input type="checkbox" data-sw="change" value="${esc(n)}"${w.refl.change.includes(n)?' checked':''}>${esc(n)}</label>`).join('')}</div>
-    <label for="rn">What will you do differently?</label><textarea id="rn" data-r="note">${esc(w.refl.note)}</textarea>
-  </section>`;
-  const V=$('view');
-  calc();
-  $('prevW').onclick=()=>{cur=prevK;show();scrollTo(0,0)};
-  $('nextW').onclick=()=>{cur=iso(add(pd(cur),7));show();scrollTo(0,0)};
-  V.querySelectorAll('[data-w]').forEach(el=>el.oninput=()=>{const[a,b]=el.dataset.w.split('.');if(b!==undefined){w[a][+b]=el.value;const g=V.querySelector(`[data-gl="${b}"]`);if(g)g.textContent=el.value||`Goal ${+b+1} (not written)`}else w[a]=el.value;store()});
-  V.querySelectorAll('[data-h]').forEach(el=>el.oninput=()=>{const[a,b]=el.dataset.h.split('.');w[a][b]=el.value;store();calc()});
-  V.querySelectorAll('input[type=radio]').forEach(el=>el.onchange=()=>{const n=el.name;if(n==='conf')w.conf=el.value;else if(n.startsWith('met'))w.met[+n.slice(3)]=el.value;else w.refl[n]=el.value;store()});
-  V.querySelectorAll('[data-tp]').forEach(el=>el.onchange=()=>{const k=el.dataset.tp;w.topics=el.checked?[...w.topics,k]:w.topics.filter(x=>x!==k);store();const y=scrollY;show();scrollTo(0,y)});
-  V.querySelectorAll('[data-ab]').forEach(b=>b.onclick=()=>{w.blocks.push({id:uid(),date:b.dataset.ab,topic:'',strategy:'',planned:'',actual:''});store();const y=scrollY;show();scrollTo(0,y)});
-  V.querySelectorAll('.blk').forEach(r=>{const b=w.blocks.find(x=>x.id===r.dataset.b);r.querySelectorAll('[data-f]').forEach(el=>{el.oninput=el.onchange=()=>{b[el.dataset.f]=el.value;store();calc();
-    if(el.dataset.f==='topic'){let wn=r.querySelector('.warn');const t=blockWarn(b);if(t&&!wn){wn=document.createElement('div');wn.className='warn';r.appendChild(wn)}if(wn)wn.textContent=t}}})});
-  V.querySelectorAll('[data-rb]').forEach(b=>b.onclick=()=>{w.blocks=w.blocks.filter(x=>x.id!==b.dataset.rb);store();const y=scrollY;show();scrollTo(0,y)});
-  V.querySelectorAll('.task').forEach(r=>{const t=w.tasks.find(x=>x.id===r.dataset.t);r.querySelectorAll('[data-f]').forEach(el=>{el.oninput=el.onchange=()=>{t[el.dataset.f]=el.type==='checkbox'?el.checked:el.value;store()}})});
-  V.querySelectorAll('[data-rt]').forEach(b=>b.onclick=()=>{w.tasks=w.tasks.filter(x=>x.id!==b.dataset.rt);store();const y=scrollY;show();scrollTo(0,y)});
-  $('addT').onclick=()=>{w.tasks.push({id:uid(),text:'',course:'',est:'',date:'',done:false});store();const y=scrollY;show();scrollTo(0,y)};
-  V.querySelectorAll('.ift').forEach(r=>{const p=w.ifthen.find(x=>x.id===r.dataset.p);r.querySelectorAll('[data-f]').forEach(el=>el.oninput=()=>{p[el.dataset.f]=el.value;store()})});
-  V.querySelectorAll('[data-rp]').forEach(b=>b.onclick=()=>{w.ifthen=w.ifthen.filter(x=>x.id!==b.dataset.rp);store();const y=scrollY;show();scrollTo(0,y)});
-  $('addP').onclick=()=>{w.ifthen.push({id:uid(),if:'',then:''});store();const y=scrollY;show();scrollTo(0,y)};
-  V.querySelectorAll('[data-care]').forEach(el=>el.onchange=()=>{const c=el.dataset.care;w.care=el.checked?[...w.care,c]:w.care.filter(x=>x!==c);store()});
+    <div class="g2" style="margin-top:12px"><div><label for="imp">One topic you improved your knowledge about</label><select id="imp" data-r="improved">${topicOptions(k,w.refl.improved)}</select></div><div><label for="chal">One topic you still find challenging</label><select id="chal" data-r="challenging">${topicOptions(k,w.refl.challenging)}</select></div></div>
+    <h3>Which study and learning strategies worked well this week?</h3><div class="chips">${STRATS.map(([n])=>`<label><input type="checkbox" data-sw="worked" value="${esc(n)}"${w.refl.worked.includes(n)?' checked':''}>${esc(n)}</label>`).join('')}</div>
+    <h3>Which study and learning strategies would you like to change going forward?</h3><div class="chips">${STRATS.map(([n])=>`<label><input type="checkbox" data-sw="change" value="${esc(n)}"${w.refl.change.includes(n)?' checked':''}>${esc(n)}</label>`).join('')}</div>
+    <label for="rn">What will you do instead?</label><textarea id="rn" data-r="note">${esc(w.refl.note)}</textarea>
+    <p class="hint" style="margin-top:6px">The changes you choose show up in Plan Week and on Today until you mark them in a later reflection.</p>
+  </section>
+  <section class="card"><details class="more"><summary>Your actual time this week</summary>
+    <table class="tbl"><thead><tr><th>Activity</th><th class="n">Planned</th><th class="n">Actual</th></tr></thead><tbody>
+    ${ACT.map(([a,n])=>{const pv=w.planned[a]!==undefined&&w.planned[a]!==''?w.planned[a]:(a==='class'?au.class:a==='clinical'?au.clinical:J.typical[a]??'');return`<tr><td>${n}</td><td class="n">${esc(pv)}</td><td class="n"><input type="number" min="0" step="0.5" inputmode="decimal" aria-label="${n}, actual hours" data-h="${a}" value="${esc(w.actual[a]??'')}"></td></tr>`}).join('')}
+    <tr class="auto"><td>Studying</td><td class="n">${r1(sp)}</td><td class="n">${r1(sa)}</td></tr></tbody></table></details></section>`;
+  const V=$('view');bindWeekNav();
+  V.querySelectorAll('input[type=radio]').forEach(el=>el.onchange=()=>{const n=el.name;
+    if(n.startsWith('met'))w.met[+n.slice(3)]=el.value;else if(n.startsWith('cs'))J.cstat[n.slice(2)]={s:el.value,at:k};else w.refl[n]=el.value;store()});
   V.querySelectorAll('[data-r]').forEach(el=>el.oninput=el.onchange=()=>{w.refl[el.dataset.r]=el.value;store()});
   V.querySelectorAll('[data-sw]').forEach(el=>el.onchange=()=>{const a=el.dataset.sw;w.refl[a]=el.checked?[...w.refl[a],el.value]:w.refl[a].filter(x=>x!==el.value);store()});
-
-  function calc(){
-    const sp=studyMin(w,'planned')/60,sa=studyMin(w,'actual')/60;
-    $('stP').textContent=r1(sp);$('stA').textContent=r1(sa);
-    let tp=sp,ta=sa;V.querySelectorAll('[data-h]').forEach(el=>{const v=parseFloat(el.value)||0;if(el.dataset.h.startsWith('planned'))tp+=v;else ta+=v});
-    $('totP').textContent=r1(tp);$('totA').textContent=r1(ta);
-    $('totP').style.color=tp>168?'var(--err)':'';$('totA').style.color=ta>168?'var(--err)':'';
-    $('rP').textContent=r1(sp);$('rA').textContent=r1(sa);
-    let act=0,pas=0;w.blocks.forEach(b=>{const s=STRATS.find(x=>x[0]===b.strategy);const m=parseFloat(b.actual)||0;if(s&&s[1]==='active')act+=m;else if(s&&s[1]==='passive')pas+=m});
-    const tot=act+pas;$('rAct').textContent=tot?Math.round(act/tot*100)+'%':'None logged';
-    $('rBar').innerHTML=tot?`<i style="width:${act/tot*100}%"></i><i style="width:${pas/tot*100}%"></i>`:'';
-    $('rBar').setAttribute('aria-label',tot?`${Math.round(act/tot*100)}% active, ${Math.round(pas/tot*100)}% passive`:'No study time logged');
-  }
+  V.querySelectorAll('[data-h]').forEach(el=>el.oninput=()=>{w.actual[el.dataset.h]=el.value;store()});
 }
 
 /* ---------- journal file ---------- */
 $('saveJ').onclick=async()=>{
-  const name=`Learning Journal ${(J.name||'').replace(/[^\p{L}\p{N} ._-]/gu,'')} ${iso(today())}.json`.replace(/\s+/g,' ');
-  J.fileSaved=new Date().toISOString();store();
+  const name=`Learning Journal ${(J.name||'').replace(/[^\p{L}\p{N} ._-]/gu,'')} ${iso(todayD())}.json`.replace(/\s+/g,' ');
   const text=JSON.stringify(J);
-  try{
-    if(dl)await dl.save({filename:name,data:text});
+  try{if(dl)await dl.save({filename:name,data:text});
     else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
-    msg(`Saved ${name}. Keep it in your SSU OneDrive so you can open your journal on any computer.`,true);
-  }catch(e){msg(e&&e.code==='declined'?'Your journal file was not saved.':'Your journal file could not be saved here. Open the journal in a browser and try again.')}
+    msg(`Saved ${name}. Keep it in your SSU OneDrive so you can open your journal on any computer.`,true)}
+  catch(e){msg(e&&e.code==='declined'?'Your journal file was not saved.':'Your journal file could not be saved here. Open the journal in a browser and try again.')}
 };
 $('openJ').onclick=()=>$('openJFile').click();
-$('openJFile').onchange=async e=>{
-  const f=e.target.files[0];if(!f)return;
-  try{const d=JSON.parse(await f.text());if(d.kind!=='learning-journal')throw 0;J=Object.assign(blank(),d);catalog=J.catalog||catalog;cur=null;store();show();msg(`Opened ${f.name}.`,true)}
+$('openJFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+  try{const d=JSON.parse(await f.text());if(d.kind!=='learning-journal')throw 0;J=Object.assign(blank(),d);catalog=J.catalog||catalog;curW=null;curD=null;store();show();msg(`Opened ${f.name}.`,true)}
   catch(err){msg('That file is not a learning journal file.')}
-  e.target.value='';
-};
-window.addEventListener('hashchange',show);
+  e.target.value=''};
+window.addEventListener('hashchange',()=>{msg('');show()});
 show();
 fetch('courses.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
   if(!d||d.kind!=='learning-journal-courses')return;
