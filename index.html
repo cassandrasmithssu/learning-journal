@@ -142,6 +142,7 @@ const daysTo=s=>Math.round((pd(s)-today())/864e5);
 const blank=()=>({kind:'learning-journal',version:1,name:'',courses:[],typical:{},weeks:{},fileSaved:''});
 let J=blank(),cur=null,catalog=null;
 try{const s=localStorage.getItem(KEY);if(s)J=Object.assign(blank(),JSON.parse(s))}catch(e){}
+if(J.catalog)catalog=J.catalog;
 let dl=null;
 try{if(window.claude&&claude.use)claude.use('downloads').then(x=>{dl=x}).catch(()=>{})}catch(e){}
 
@@ -205,7 +206,9 @@ function setupView(){
   $('upC').onclick=()=>$('upCFile').click();
   $('upCFile').onchange=async e=>{
     const done=[],bad=[];
-    for(const f of e.target.files){try{const d=JSON.parse(await f.text());if(d.kind!=='learning-journal-course')throw 0;
+    for(const f of e.target.files){try{const d=JSON.parse(await f.text());
+      if(d.kind==='learning-journal-courses'){J.catalog=d;catalog=d;J.courses=J.courses.map(c=>d.courses.find(x=>x.id===c.id)||c);done.push(`Opened the course list in ${f.name}. Choose your courses below.`);continue}
+      if(d.kind!=='learning-journal-course')throw 0;
       const i=J.courses.findIndex(c=>c.id===d.id);if(i>=0){J.courses[i]=d;done.push(`Updated ${cname(d)}`)}else{J.courses.push(d);done.push(`Added ${cname(d)}`)}}catch(err){bad.push(f.name)}}
     store();if(location.hash!=='#setup')history.replaceState(null,'','#setup');show();msg([done.join('. '),bad.length?`${bad.join(', ')} is not a course file.`:''].filter(Boolean).join('. '),!bad.length);
   };
@@ -371,7 +374,7 @@ $('saveJ').onclick=async()=>{
 $('openJ').onclick=()=>$('openJFile').click();
 $('openJFile').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
-  try{const d=JSON.parse(await f.text());if(d.kind!=='learning-journal')throw 0;J=Object.assign(blank(),d);cur=null;store();show();msg(`Opened ${f.name}.`,true)}
+  try{const d=JSON.parse(await f.text());if(d.kind!=='learning-journal')throw 0;J=Object.assign(blank(),d);catalog=J.catalog||catalog;cur=null;store();show();msg(`Opened ${f.name}.`,true)}
   catch(err){msg('That file is not a learning journal file.')}
   e.target.value='';
 };
@@ -379,7 +382,7 @@ window.addEventListener('hashchange',show);
 show();
 fetch('courses.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
   if(!d||d.kind!=='learning-journal-courses')return;
-  catalog=d;J.courses=J.courses.map(c=>d.courses.find(x=>x.id===c.id)||c);store();
+  catalog=d;J.catalog=d;J.courses=J.courses.map(c=>d.courses.find(x=>x.id===c.id)||c);store();
   const a=document.activeElement;if(!a||a===document.body)show();
 }).catch(()=>{});
 }
